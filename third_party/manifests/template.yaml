@@ -1,0 +1,7 @@
+name: replace_me
+repository: https://example.com/replace-me
+commit: replace_me
+license: replace_me
+purpose: replace_me
+local_patches: []
+

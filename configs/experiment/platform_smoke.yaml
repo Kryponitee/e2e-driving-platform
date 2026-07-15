@@ -1,0 +1,17 @@
+experiment:
+  name: platform_smoke
+  seed: 0
+
+dataset:
+  name: placeholder
+
+encoder:
+  name: placeholder
+
+planner:
+  name: placeholder
+  num_candidates: 1
+
+evaluation:
+  mode: smoke
+

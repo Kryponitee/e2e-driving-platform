@@ -1,0 +1,30 @@
+name: Task
+description: 平台开发、文档或基础设施任务
+title: "[Task] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: 目标
+      description: 描述需要达到的结果，而不只是操作步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 给出可检查、可复现的完成标准。
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖与阻塞
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: 预期产物
+
