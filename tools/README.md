@@ -8,6 +8,8 @@
 tools/setup/sync_diffusiondrive.sh
 tools/navsim/check_data.py
 tools/navsim/run_diffusiondrive_smoke.sh
+tools/navsim/run_diffusiondrive_stability.sh
+tools/navsim/summarize_pdm_runs.py
 ```
 
 使用方法见[`docs/runbooks/navsim_diffusiondrive_smoke.md`](../docs/runbooks/navsim_diffusiondrive_smoke.md)。

@@ -34,6 +34,7 @@ export DIFFUSIONDRIVE_BACKBONE=/path/to/resnet34_model.safetensors
 export CONDA_ENV_NAME=diffusiondrive
 export GPU_ID=2
 export NAVSIM_MAX_SCENES=1
+export NAVSIM_SEED=2026
 export EXPERIMENT_NAME=m1_diffusiondrive_navmini_one_scene
 ```
 
@@ -70,6 +71,34 @@ bash tools/navsim/run_diffusiondrive_smoke.sh cache
 bash tools/navsim/run_diffusiondrive_smoke.sh eval
 ```
 
+同一seed重复运行并比较场景级指标：
+
+```bash
+export NAVSIM_REPEAT_COUNT=3
+export NAVSIM_SEED=2026
+export NAVSIM_MAX_SCENES=1
+export EXPERIMENT_NAME=m1_diffusiondrive_navmini_seed_stability
+bash tools/navsim/run_diffusiondrive_stability.sh
+```
+
+脚本会生成：
+
+- 每次运行的PDM CSV；
+- 运行耗时；
+- PyTorch峰值显存分配与保留量；
+- 场景级指标最大绝对差；
+- 是否在指定容差内可复现。
+
+扩展到10个场景时，先生成对应metric cache，再运行一次：
+
+```bash
+export NAVSIM_MAX_SCENES=10
+export NAVSIM_REPEAT_COUNT=2
+export EXPERIMENT_NAME=m1_diffusiondrive_navmini_10_scenes
+bash tools/navsim/run_diffusiondrive_smoke.sh cache
+bash tools/navsim/run_diffusiondrive_stability.sh
+```
+
 ## 为什么设置`PYTHONPATH`
 
 共享服务器上的Conda环境可能通过editable install绑定到其他成员的代码目录。脚本将
@@ -92,7 +121,5 @@ PYTHONPATH="$DIFFUSIONDRIVE_ROOT" conda run -n "$CONDA_ENV_NAME" \
 - 结果CSV保存到`E2E_OUTPUT_ROOT`；
 - 实验commit、环境和指标写入`experiments/manifests/`。
 
-单场景分数仅证明链路可运行，不代表论文复现精度。
-
-Diffusion推理可能包含随机性。在平台加入统一随机种子控制前，重复运行的单场景分数可能有轻微
-变化；正式对比实验必须记录随机种子并报告多次运行结果。
+单场景分数仅证明链路可运行，不代表论文复现精度。正式对比实验应固定seed，并报告多seed
+均值、方差和失败率。

@@ -3,11 +3,15 @@
 set -euo pipefail
 
 MODE="${1:-all}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PLATFORM_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
 CONDA_ENV_NAME="${CONDA_ENV_NAME:-diffusiondrive}"
 GPU_ID="${GPU_ID:-0}"
 NAVSIM_MAX_SCENES="${NAVSIM_MAX_SCENES:-1}"
+NAVSIM_SEED="${NAVSIM_SEED:-2026}"
 EXPERIMENT_NAME="${EXPERIMENT_NAME:-m1_diffusiondrive_navmini_smoke}"
 NAVSIM_METRIC_CACHE_ROOT="${NAVSIM_METRIC_CACHE_ROOT:-${E2E_OUTPUT_ROOT:-}/metric_cache}"
+E2E_RUNTIME_METADATA="${E2E_RUNTIME_METADATA:-${E2E_OUTPUT_ROOT:-}/${EXPERIMENT_NAME}/runtime.json}"
 
 required_variables=(
   DIFFUSIONDRIVE_ROOT
@@ -50,8 +54,14 @@ cache_metrics() {
 }
 
 run_evaluation() {
-  CUDA_VISIBLE_DEVICES="${GPU_ID}" "${python_command[@]}" \
-    navsim/planning/script/run_pdm_score.py \
+  PYTHONHASHSEED="${NAVSIM_SEED}" \
+  CUBLAS_WORKSPACE_CONFIG="${CUBLAS_WORKSPACE_CONFIG:-:4096:8}" \
+  CUDA_VISIBLE_DEVICES="${GPU_ID}" \
+  "${python_command[@]}" "${PLATFORM_ROOT}/tools/navsim/run_seeded_pdm_score.py" \
+    --upstream-root "${DIFFUSIONDRIVE_ROOT}" \
+    --seed "${NAVSIM_SEED}" \
+    --runtime-metadata "${E2E_RUNTIME_METADATA}" \
+    -- \
     train_test_split=navmini \
     worker=sequential \
     train_test_split.scene_filter.max_scenes="${NAVSIM_MAX_SCENES}" \

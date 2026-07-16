@@ -1,0 +1,81 @@
+experiment: m1_navsim_seed_stability_20260717
+status: completed
+owner: liuxiaobo
+platform_commit: ac77106
+
+protocol:
+  benchmark: NAVSIM
+  compatibility: v1
+  split: navmini
+  seed: 2026
+  repeats: 2
+  deterministic_algorithms: true
+  cudnn_benchmark: false
+  cudnn_deterministic: true
+  cublas_workspace_config: ":4096:8"
+
+upstreams:
+  diffusiondrive:
+    branch: main
+    commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+
+runtime:
+  machine: server_3090
+  gpu: RTX_3090
+  gpu_index_at_launch: 2
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  pytorch: 2.0.1+cu117
+
+data:
+  dataset: navsim_mini
+  maps: nuplan-maps-v1.0
+  checkpoint: diffusiondrive_navsim_88p1_PDMS.pth
+  anchors: kmeans_navsim_traj_20.npy
+  backbone: timm/resnet34.a1_in1k model.safetensors
+  metric_cache: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/metric_cache"
+
+one_scene_validation:
+  successful_scenarios_per_run: 1
+  failed_scenarios_per_run: 0
+  pdm_score_per_run:
+    - 0.8468300021547543
+    - 0.8468300021547543
+  elapsed_seconds:
+    - 7.409524029586464
+    - 7.287280074786395
+  peak_cuda_memory_allocated_bytes:
+    - 736687616
+    - 736687616
+  peak_cuda_memory_reserved_bytes:
+    - 780140544
+    - 780140544
+  maximum_absolute_metric_difference: 0.0
+  reproducible_within_zero_tolerance: true
+  summary: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m1_pr6_seed2026_one_scene/summary.json"
+
+ten_scene_validation:
+  successful_scenarios_per_run: 10
+  failed_scenarios_per_run: 0
+  pdm_score_per_run:
+    - 0.9513824561452024
+    - 0.9513824561452024
+  elapsed_seconds:
+    - 12.943475036881864
+    - 16.622510774061084
+  peak_cuda_memory_allocated_bytes:
+    - 736687616
+    - 736687616
+  peak_cuda_memory_reserved_bytes:
+    - 780140544
+    - 780140544
+  maximum_absolute_metric_difference: 0.0
+  reproducible_within_zero_tolerance: true
+  summary: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m1_pr6_seed2026_ten_scenes/summary.json"
+
+notes:
+  - Runtime includes model initialization and data loading.
+  - Wall-clock time varies with shared-server load and is not expected to be identical.
+  - Scenario tokens and every reported scenario-level numeric metric were identical.
+
+conclusion: Fixed-seed DiffusionDrive inference is exactly reproducible across two one-scene runs and two ten-scene runs.
