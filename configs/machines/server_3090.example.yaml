@@ -9,6 +9,8 @@ compute:
 # 这里只展示字段结构。真实路径写入configs/local/server_3090.yaml。
 paths:
   workspace: /path/to/workspace
+  platform_root: /path/to/workspace/e2e-driving-platform
+  diffusiondrive_root: /path/to/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official
   navsim_data_root: /path/to/navsim_mini
   # This directory must directly contain nuplan-maps-v1.0.json.
   nuplan_map_root: /path/to/nuplan-maps-v1.0

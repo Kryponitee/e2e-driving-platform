@@ -5,6 +5,7 @@
 当前可用入口：
 
 ```text
+tools/setup/sync_diffusiondrive.sh
 tools/navsim/run_diffusiondrive_smoke.sh
 ```
 

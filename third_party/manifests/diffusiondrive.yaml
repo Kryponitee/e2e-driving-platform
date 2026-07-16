@@ -2,12 +2,15 @@ name: DiffusionDrive
 repository: https://github.com/hustvl/DiffusionDrive.git
 upstream_branch: main
 commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+checkout_path: third_party/checkouts/DiffusionDrive-official
 license: Apache-2.0
 purpose: NAVSIM v1 compatible diffusion-planning baseline
 integration: integrations/navsim
 local_modifications: none
 
 notes:
-  - Clone outside this repository under <workspace>/upstreams/DiffusionDrive.
+  - Synchronize this checkout with tools/setup/sync_diffusiondrive.sh.
+  - The checkout directory is ignored by the platform Git repository.
+  - The synchronization script never searches for or modifies other DiffusionDrive directories.
   - The upstream defaults contain author-machine paths for the backbone and trajectory anchors.
   - Override agent.config.bkb_path and agent.config.plan_anchor_path at runtime.

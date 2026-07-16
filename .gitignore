@@ -49,3 +49,7 @@ logs/
 configs/local/*.yaml
 configs/local/*.yml
 !configs/local/*.example.yaml
+
+# Local checkouts of third-party repositories
+third_party/checkouts/*
+!third_party/checkouts/README.md

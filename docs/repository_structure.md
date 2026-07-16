@@ -63,17 +63,22 @@ Bench2Drive和实车都应该有效，才放进`src/e2e/`。
 
 ## 第三方仓库如何放置
 
-DiffusionDrive和NAVSIM不复制到本仓库根目录。服务器上的推荐布局是：
+DiffusionDrive等外部源码集中放在平台内部的本地checkout目录：
 
 ```text
-~/workspace/
-├── e2e-driving-platform/     本仓库
-└── upstreams/
-    ├── DiffusionDrive/
-    └── navsim/
+e2e-driving-platform/
+└── third_party/
+    ├── manifests/
+    │   └── diffusiondrive.yaml
+    └── checkouts/
+        └── DiffusionDrive-official/
 ```
 
-本仓库通过`third_party/manifests/`记录它们的准确版本，通过`integrations/`调用它们。
+`manifests/`进入GitHub，记录准确版本；`checkouts/`被Git忽略，只存在于实际运行服务器。
+平台通过`integrations/`和`tools/`调用第三方代码，不把它复制进`src/e2e/`。
+
+使用独立名称`DiffusionDrive-official`，是为了避免与同一工作区中其他论文使用的
+`DiffusionDrive/`目录混淆。同步脚本只操作manifest指定的checkout，不扫描其他目录。
 
 ## GitHub与服务器的内容边界
 

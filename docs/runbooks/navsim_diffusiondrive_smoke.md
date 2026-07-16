@@ -23,7 +23,7 @@ DiffusionDrive固定版本见
 在服务器终端设置环境变量。以下仅展示字段，不要将真实密码、token或私钥写入脚本。
 
 ```bash
-export DIFFUSIONDRIVE_ROOT=/path/to/upstreams/DiffusionDrive
+export DIFFUSIONDRIVE_ROOT="$PWD/third_party/checkouts/DiffusionDrive-official"
 export NAVSIM_DATA_ROOT=/path/to/navsim_mini
 export NUPLAN_MAP_ROOT=/path/to/nuplan-maps-v1.0
 export E2E_OUTPUT_ROOT=/path/to/e2e/experiments
@@ -35,6 +35,12 @@ export CONDA_ENV_NAME=diffusiondrive
 export GPU_ID=2
 export NAVSIM_MAX_SCENES=1
 export EXPERIMENT_NAME=m1_diffusiondrive_navmini_one_scene
+```
+
+首次运行前，在平台仓库根目录同步固定版本：
+
+```bash
+bash tools/setup/sync_diffusiondrive.sh
 ```
 
 `NUPLAN_MAP_ROOT`必须直接包含`nuplan-maps-v1.0.json`。如果地图外层还有一个
