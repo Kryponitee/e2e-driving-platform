@@ -8,9 +8,13 @@
 tools/setup/sync_diffusiondrive.sh
 tools/navsim/check_data.py
 tools/navsim/inspect_driving_batch.py
+tools/navsim/visualize_scene.py
 tools/navsim/run_diffusiondrive_smoke.sh
 tools/navsim/run_diffusiondrive_stability.sh
 tools/navsim/summarize_pdm_runs.py
 ```
 
-使用方法见[`docs/runbooks/navsim_diffusiondrive_smoke.md`](../docs/runbooks/navsim_diffusiondrive_smoke.md)。
+使用方法：
+
+- [DiffusionDrive 最小推理与评测](../docs/runbooks/navsim_diffusiondrive_smoke.md)
+- [NAVSIM 场景与轨迹可视化](../docs/runbooks/navsim_scene_visualization.md)

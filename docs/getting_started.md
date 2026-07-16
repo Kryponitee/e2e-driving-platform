@@ -10,6 +10,7 @@
 | 在本机参与开发 | 克隆仓库、安装开发依赖、运行 `pytest` |
 | 检查服务器数据 | 运行 `tools/navsim/check_data.py` |
 | 复现DiffusionDrive评测 | 按 `docs/runbooks/navsim_diffusiondrive_smoke.md` 设置环境变量 |
+| 查看场景、GT和预测轨迹 | 按 `docs/runbooks/navsim_scene_visualization.md` 生成 PNG 和 JSON |
 | 增加新模型 | 先遵守 `DrivingBatch`，再实现 Encoder/Planner 接口 |
 
 ## 1. 获取仓库

@@ -1,0 +1,73 @@
+experiment: m1_navsim_trajectory_visualization_20260717
+status: completed
+owner: liuxiaobo
+platform_commit: f3cdf70
+
+protocol:
+  benchmark: NAVSIM
+  split: navmini
+  token: fc4ab990e1dc5729
+  seed: 2026
+  renderer: e2e.visualization.render_scene_overview
+  prediction_source: DiffusionDrive
+
+upstreams:
+  diffusiondrive:
+    branch: main
+    commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+
+runtime:
+  machine: server_3090
+  gpu: RTX_3090
+  gpu_index_at_launch: 3
+  conda_environment: diffusiondrive
+  python: 3.9.25
+
+data:
+  dataset: navsim_mini
+  map: us-nv-las-vegas-strip
+  maps: nuplan-maps-v1.0
+  checkpoint: diffusiondrive_navsim_88p1_PDMS.pth
+  anchors: kmeans_navsim_traj_20.npy
+  backbone: timm/resnet34.a1_in1k model.safetensors
+  pdm_csv: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m1_pr6_seed2026_ten_scenes_seed2026_repeat1/2026.07.17.00.27.47/2026.07.17.00.27.58.csv"
+
+command: >-
+  conda run -n diffusiondrive python tools/navsim/visualize_scene.py
+  --upstream-root "$HOME/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official"
+  --data-root /mnt/datasets/navsim_mini
+  --map-root /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+  --output-dir /mnt/datasets/liuxiaobo/e2e-platform/visualizations/m1_navsim_trajectory_f3cdf70
+  --token fc4ab990e1dc5729
+  --diffusiondrive-checkpoint /mnt/datasets/diffusiondrive_assets/checkpoints/diffusiondrive_navsim_88p1_PDMS.pth
+  --diffusiondrive-anchors /mnt/datasets/diffusiondrive_assets/anchors/kmeans_navsim_traj_20.npy
+  --diffusiondrive-backbone "$HOME/.cache/huggingface/hub/models--timm--resnet34.a1_in1k/snapshots/0e87557122c4c09b15fb9300c0fd09b3fe89e28bf/model.safetensors"
+  --gpu-id 3 --seed 2026 --prediction-label "DiffusionDrive seed=2026"
+  --pdm-csv /mnt/datasets/liuxiaobo/e2e-platform/experiments/m1_pr6_seed2026_ten_scenes_seed2026_repeat1/2026.07.17.00.27.47/2026.07.17.00.27.58.csv
+
+result:
+  cameras_rendered: 3
+  camera_resolution: [1080, 1920, 3]
+  history_poses: 4
+  ground_truth_poses: 10
+  prediction_poses: 8
+  coordinate_frame: current_ego_rear_axle
+  lateral_axis_magnified: true
+  pdm_score: 1.0
+  visual_review: passed
+  unit_tests: "14 passed"
+  ruff: passed
+
+outputs:
+  root: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/visualizations/m1_navsim_trajectory_f3cdf70"
+  png:
+    file: fc4ab990e1dc5729.png
+    sha256: a4e8a6b2a5cf1af636ca90d4994c80ec672d4cb1b93b76d2b34348133335bf65
+  json:
+    file: fc4ab990e1dc5729.json
+    sha256: fd0b1cf3c411ec2d4b2fac5125a39ea0a90142dbb38b247ebc6cb8b2332bf7a8
+  prediction:
+    file: fc4ab990e1dc5729.prediction.npy
+    sha256: be1e23ee3857847108b28c6d5e15e5d1876c8e470cc24f22110e57547a41464e
+
+conclusion: The platform can render a real NAVSIM scene with camera context, ego history, ground truth, DiffusionDrive prediction, metadata, and PDM metrics.
