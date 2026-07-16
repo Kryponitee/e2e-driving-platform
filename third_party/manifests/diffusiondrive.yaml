@@ -1,12 +1,13 @@
 name: DiffusionDrive
 repository: https://github.com/hustvl/DiffusionDrive.git
 upstream_branch: main
-commit: TO_BE_PINNED_ON_SERVER
+commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
 license: Apache-2.0
 purpose: NAVSIM v1 compatible diffusion-planning baseline
 integration: integrations/navsim
 local_modifications: none
 
 notes:
-  - Clone outside this repository under ~/workspace/upstreams/DiffusionDrive.
-  - Record the exact commit before the first reproducible run.
+  - Clone outside this repository under <workspace>/upstreams/DiffusionDrive.
+  - The upstream defaults contain author-machine paths for the backbone and trajectory anchors.
+  - Override agent.config.bkb_path and agent.config.plan_anchor_path at runtime.

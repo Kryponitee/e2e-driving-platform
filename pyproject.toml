@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
+  "PyYAML>=6",
   "pytest>=8",
   "ruff>=0.5",
 ]
@@ -29,4 +30,3 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
-

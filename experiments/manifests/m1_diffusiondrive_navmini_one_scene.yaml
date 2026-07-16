@@ -1,0 +1,62 @@
+experiment: m1_diffusiondrive_navmini_one_scene_20260716
+status: completed
+owner: liuxiaobo
+platform_commit: aae5a719ba0ba2cfd1223349f547676df6aa694e
+
+protocol:
+  benchmark: NAVSIM
+  compatibility: v1
+  split: navmini
+  max_scenes: 1
+  scenario_token: 7423d156df485c8b
+
+upstreams:
+  diffusiondrive:
+    branch: main
+    commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+
+runtime:
+  machine: server_3090
+  gpu: RTX_3090
+  gpu_index_at_launch: 2
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  pytorch: 2.0.1+cu117
+  system_cuda_toolkit: 11.8
+  source_isolation: PYTHONPATH points to the pinned DiffusionDrive checkout
+
+data:
+  dataset: navsim_mini
+  maps: nuplan-maps-v1.0
+  checkpoint: diffusiondrive_navsim_88p1_PDMS.pth
+  anchors: kmeans_navsim_traj_20.npy
+  backbone: timm/resnet34.a1_in1k model.safetensors
+
+artifacts:
+  result_csv: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m1_diffusiondrive_navmini_one_scene/2026.07.16.21.52.05/2026.07.16.21.52.13.csv"
+  metric_cache: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/metric_cache"
+
+metrics:
+  valid: true
+  no_at_fault_collisions: 1.0
+  drivable_area_compliance: 1.0
+  ego_progress: 0.6302883111148313
+  time_to_collision_within_bound: 1.0
+  comfort: 1.0
+  driving_direction_compliance: 0.0
+  pdm_score: 0.845953462964513
+
+script_validation:
+  platform_commit: 0907a7c
+  command: bash tools/navsim/run_diffusiondrive_smoke.sh eval
+  successful_scenarios: 1
+  failed_scenarios: 0
+  pdm_score: 0.8461720089389312
+  observation: A small repeated-run variation was observed because the diffusion inference was not seeded.
+
+known_failures:
+  - The first metric-cache attempt used the outer map directory and could not find nuplan-maps-v1.0.json.
+  - The shared Conda environment had an editable install pointing to another checkout; PYTHONPATH isolation fixed it.
+  - The current smoke command does not fix random seeds, so repeated scores can differ slightly.
+
+conclusion: The one-scene NAVSIM mini DiffusionDrive inference and PDM scoring chain completed successfully.
