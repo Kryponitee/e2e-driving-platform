@@ -2,9 +2,17 @@
 
 配置用于组装数据集、传感器、编码器、规划器、控制器和评测环境。实验配置应尽量只记录相对于组件默认值的差异。
 
-计划中的配置组：
+配置组：
 
 ```text
-dataset/ sensor/ encoder/ planner/ critic/ controller/ benchmark/ deployment/ experiment/
+dataset/ experiment/ machines/ local/
 ```
 
+其中：
+
+- `dataset/`保存可公开的数据集结构和环境变量约定。
+- `experiment/`保存可复现的实验参数。
+- `machines/`保存不含密码和个人路径的机器配置示例。
+- `local/`保存真实服务器路径，除示例文件外不进入Git。
+
+公共配置不得包含密码、token或SSH私钥。

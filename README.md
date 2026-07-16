@@ -6,8 +6,11 @@
 
 - 仓库骨架与公共数据契约已建立。
 - 算法与 benchmark 尚未接入。
+- 当前正在推进 `M1：NAVSIM基线`，第一目标是跑通 NAVSIM mini 单场景推理。
 - 当前执行计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 - 可执行任务见 [`docs/backlog.md`](docs/backlog.md)。
+- 各目录和重要文件的职责见 [`docs/repository_structure.md`](docs/repository_structure.md)。
+- Git与GitHub新手操作见 [`docs/git_quickstart.md`](docs/git_quickstart.md)。
 
 ## 设计原则
 
@@ -31,16 +34,18 @@ pytest
 ## 目录导航
 
 ```text
-configs/       系统组件与实验配置
-src/e2e/       平台核心代码
-integrations/  NAVSIM、Bench2Drive、CARLA、ROS2适配
-tools/         训练、评测、回放、导出入口
-tests/         单元、契约、集成、冒烟测试
+configs/       可提交的公共配置和不提交的机器本地配置
+src/e2e/       与具体benchmark解耦的平台核心代码
+integrations/  NAVSIM、Bench2Drive、CARLA、ROS2适配层
+tools/         面向使用者的检查、训练、评测和导出入口
+tests/         单元、契约、集成和冒烟测试
 experiments/   小型实验清单与结果摘要
-docs/          架构、路线图、规范与决策记录
+third_party/   外部仓库的版本、许可证和修改记录
+docs/          架构、路线图、仓库导航、规范和决策记录
 ```
+
+完整说明见 [`docs/repository_structure.md`](docs/repository_structure.md)。
 
 ## 数据与模型文件
 
 原始数据、实车日志、缓存特征和大型 checkpoint 不提交到 Git。仓库只保存配置、版本标识、校验信息和外部存储地址。
-

@@ -1,0 +1,12 @@
+name: DiffusionDrive
+repository: https://github.com/hustvl/DiffusionDrive.git
+upstream_branch: main
+commit: TO_BE_PINNED_ON_SERVER
+license: Apache-2.0
+purpose: NAVSIM v1 compatible diffusion-planning baseline
+integration: integrations/navsim
+local_modifications: none
+
+notes:
+  - Clone outside this repository under ~/workspace/upstreams/DiffusionDrive.
+  - Record the exact commit before the first reproducible run.

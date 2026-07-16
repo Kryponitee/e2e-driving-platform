@@ -45,3 +45,7 @@ carla/
 logs/
 *.log
 
+# Machine-specific configuration
+configs/local/*.yaml
+configs/local/*.yml
+!configs/local/*.example.yaml

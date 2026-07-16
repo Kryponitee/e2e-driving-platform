@@ -1,0 +1,23 @@
+name: navsim_mini
+benchmark_version: navsim_v1_compatible
+
+# 实际值由服务器本地配置或环境变量提供，不在公共配置中写死。
+paths:
+  data_root_env: NAVSIM_DATA_ROOT
+  map_root_env: NUPLAN_MAP_ROOT
+  checkpoint_root_env: DIFFUSIONDRIVE_CHECKPOINT_ROOT
+  output_root_env: E2E_OUTPUT_ROOT
+
+expected:
+  log_files: 64
+  sensor_scenarios: 64
+  cameras:
+    - CAM_B0
+    - CAM_F0
+    - CAM_L0
+    - CAM_L1
+    - CAM_L2
+    - CAM_R0
+    - CAM_R1
+    - CAM_R2
+  lidar: MergedPointCloud

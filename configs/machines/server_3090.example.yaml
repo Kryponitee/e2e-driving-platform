@@ -1,0 +1,15 @@
+name: server_3090
+role: navsim-mini-smoke-and-parallel-experiments
+
+compute:
+  gpu_type: RTX_3090
+  gpu_count: 10
+  preferred_gpu: auto
+
+# 这里只展示字段结构。真实路径写入configs/local/server_3090.yaml。
+paths:
+  workspace: /path/to/workspace
+  navsim_data_root: /path/to/navsim_mini
+  nuplan_map_root: /path/to/nuplan_maps
+  checkpoint_root: /path/to/diffusiondrive_assets/checkpoints
+  output_root: /path/to/experiment_outputs

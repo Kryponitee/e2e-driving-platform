@@ -1,0 +1,12 @@
+name: NAVSIM
+repository: https://github.com/autonomousvision/navsim.git
+upstream_branch: main
+commit: TO_BE_SELECTED_FOR_TARGET_PROTOCOL
+license: Apache-2.0
+purpose: dataset devkit and planning evaluation benchmark
+integration: integrations/navsim
+local_modifications: none
+
+notes:
+  - Keep NAVSIM v1-compatible DiffusionDrive reproduction separate from the NAVSIM v2.2 main track.
+  - Record the exact commit and evaluation protocol for every formal experiment.
