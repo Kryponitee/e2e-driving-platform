@@ -7,7 +7,7 @@
 - 仓库、PR、CI和实验清单体系已经建立。
 - NAVSIM mini数据检查、DiffusionDrive官方推理与PDM评测已经跑通。
 - 固定seed的10场景重复评测已实现完全一致。
-- 当前正在推进`M1：NAVSIM基线`后半段：DrivingBatch适配和轨迹可视化。
+- `M1：NAVSIM基线`已经完成，当前准备进入可替换规划器平台建设。
 - 新成员入口见 [`docs/getting_started.md`](docs/getting_started.md)。
 - 当前执行计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 - 可执行任务见 [`docs/backlog.md`](docs/backlog.md)。
@@ -24,15 +24,51 @@
 
 ## 快速开始
 
+仓库目前是私有仓库。第一次使用前，请先确认自己的 GitHub 账号已经获得仓库访问权限，
+并在电脑上安装 [Git](https://git-scm.com/downloads) 和 Python 3.9 或更高版本。
+
+### 1. 克隆仓库
+
 ```bash
-python -m venv .venv
+git clone https://github.com/Kryponitee/e2e-driving-platform.git
+cd e2e-driving-platform
+```
+
+`git clone` 会把 GitHub 上的代码和版本历史复制到本机；`cd` 表示进入刚下载的仓库目录。
+数据集、checkpoint 和服务器实验输出不会被下载，因为这些大文件不存放在 Git 中。
+
+### 2. 创建并安装开发环境
+
+Linux/macOS：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+```
+
+Windows PowerShell：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+`.venv` 是仓库专用的 Python 环境；`pip install -e ".[dev]"` 会以可编辑方式安装平台代码、
+测试工具和可视化依赖。
+
+### 3. 验证仓库
+
+```bash
 pytest
 ```
 
-这一步只安装平台核心开发环境，不下载数据集或checkpoint。NAVSIM数据检查、真实
-`DrivingBatch`检查和DiffusionDrive评测命令见
+看到全部测试通过，说明本机已经可以参与平台核心代码开发。这套快速开始不会下载数据集、
+checkpoint，也不会运行 DiffusionDrive 或占用 GPU。NAVSIM 数据检查、真实
+`DrivingBatch` 检查、DiffusionDrive 评测和轨迹可视化命令见
 [`docs/getting_started.md`](docs/getting_started.md)。
 
 ## 目录导航
