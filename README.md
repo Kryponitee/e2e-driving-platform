@@ -4,9 +4,11 @@
 
 ## 当前状态
 
-- 仓库骨架与公共数据契约已建立。
-- 算法与 benchmark 尚未接入。
-- 当前正在推进 `M1：NAVSIM基线`，第一目标是跑通 NAVSIM mini 单场景推理。
+- 仓库、PR、CI和实验清单体系已经建立。
+- NAVSIM mini数据检查、DiffusionDrive官方推理与PDM评测已经跑通。
+- 固定seed的10场景重复评测已实现完全一致。
+- 当前正在推进`M1：NAVSIM基线`后半段：DrivingBatch适配和轨迹可视化。
+- 新成员入口见 [`docs/getting_started.md`](docs/getting_started.md)。
 - 当前执行计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 - 可执行任务见 [`docs/backlog.md`](docs/backlog.md)。
 - 各目录和重要文件的职责见 [`docs/repository_structure.md`](docs/repository_structure.md)。
@@ -29,7 +31,9 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-训练、评测和仿真命令将在相应模块接入后补充。
+这一步只安装平台核心开发环境，不下载数据集或checkpoint。NAVSIM数据检查、真实
+`DrivingBatch`检查和DiffusionDrive评测命令见
+[`docs/getting_started.md`](docs/getting_started.md)。
 
 ## 目录导航
 

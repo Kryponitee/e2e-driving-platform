@@ -1,0 +1,176 @@
+# 新成员使用指南
+
+这份指南面向第一次接触本仓库、Git 或 E2E 自动驾驶平台的成员。
+
+## 先判断你想做什么
+
+| 目标 | 需要做的事 |
+|---|---|
+| 了解项目进度 | 阅读 `README.md`、`docs/roadmap.md` 和 `docs/backlog.md` |
+| 在本机参与开发 | 克隆仓库、安装开发依赖、运行 `pytest` |
+| 检查服务器数据 | 运行 `tools/navsim/check_data.py` |
+| 复现DiffusionDrive评测 | 按 `docs/runbooks/navsim_diffusiondrive_smoke.md` 设置环境变量 |
+| 增加新模型 | 先遵守 `DrivingBatch`，再实现 Encoder/Planner 接口 |
+
+## 1. 获取仓库
+
+仓库当前为私有仓库，新成员需要先获得 GitHub 访问权限。
+
+```bash
+git clone https://github.com/Kryponitee/e2e-driving-platform.git
+cd e2e-driving-platform
+```
+
+`clone` 会把 GitHub 上的代码和版本历史复制到本机。数据集、checkpoint 和服务器实验输出不会
+被下载，因为这些大文件不进入 Git。
+
+## 2. 建立本地开发环境
+
+需要 Python 3.9 或更高版本。CI 当前同时验证 Python 3.9 和 3.10，以兼容官方
+DiffusionDrive 环境与平台本地开发环境。
+
+Linux/macOS：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest
+```
+
+Windows PowerShell：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest
+```
+
+`pip install -e` 表示可编辑安装：修改 `src/e2e/` 后不需要重新复制代码。`pytest` 全部通过，
+说明本机具备参与平台核心开发的基本环境。
+
+## 3. 理解代码和大文件放在哪里
+
+```text
+GitHub仓库
+├── 平台代码、配置、测试和文档
+├── 上游仓库版本号
+└── 小型实验结果摘要
+
+服务器外部存储
+├── NAVSIM等数据集
+├── checkpoint和模型资产
+├── metric cache
+└── 完整日志、CSV、视频和运行时报告
+```
+
+密码、token、SSH 私钥、数据集和 checkpoint 禁止提交到 GitHub。
+
+## 4. 在服务器使用稳定主线
+
+进入课题组为你分配的平台目录后：
+
+```bash
+git switch main
+git pull --ff-only
+git status --short --branch
+```
+
+- `switch main`：回到稳定主线；
+- `pull --ff-only`：只接受安全的快进更新，不自动制造合并提交；
+- `status`：确认目录没有未提交修改。
+
+服务器上的 Python/CUDA 环境和数据路径由管理员提供。不要自行修改共享 Conda 环境，也不要
+在其他成员的论文目录中执行平台同步脚本。
+
+## 5. 检查 NAVSIM 数据
+
+设置本机或服务器实际路径：
+
+```bash
+export NAVSIM_DATA_ROOT=/path/to/navsim_mini
+export NUPLAN_MAP_ROOT=/path/to/nuplan-maps-v1.0
+export DIFFUSIONDRIVE_CHECKPOINT=/path/to/checkpoint.pth
+export DIFFUSIONDRIVE_ANCHORS=/path/to/anchors.npy
+```
+
+然后执行只读检查：
+
+```bash
+python tools/navsim/check_data.py \
+  --data-root "$NAVSIM_DATA_ROOT" \
+  --map-root "$NUPLAN_MAP_ROOT" \
+  --checkpoint "$DIFFUSIONDRIVE_CHECKPOINT" \
+  --anchors "$DIFFUSIONDRIVE_ANCHORS" \
+  --require-assets
+```
+
+这一步只检查文件数量、目录结构和资产是否存在，不会运行模型。
+
+## 6. 检查一个真实 DrivingBatch
+
+固定的 NAVSIM/DiffusionDrive checkout 准备好后：
+
+```bash
+python tools/navsim/inspect_driving_batch.py \
+  --upstream-root third_party/checkouts/DiffusionDrive-official \
+  --data-root "$NAVSIM_DATA_ROOT" \
+  --map-root "$NUPLAN_MAP_ROOT" \
+  --camera-history current
+```
+
+输出只包含形状、dtype、token 和坐标约定，不会把图像或点云写入 Git。
+
+## 7. 复现官方基线
+
+完整环境变量和命令见：
+
+- `docs/runbooks/navsim_diffusiondrive_smoke.md`
+- `experiments/manifests/m1_navsim_seed_stability_20260717.yaml`
+
+建议新成员先运行一个场景，确认成功后再扩大场景数。当前固定 seed 的 10 场景重复评测已经
+验证为场景级指标完全一致。
+
+## 8. 开始一个开发任务
+
+```bash
+git switch main
+git pull --ff-only
+git switch -c feature/short-task-name
+```
+
+修改后依次执行：
+
+```bash
+git status
+git diff
+pytest
+git add <相关文件>
+git commit -m "feat: describe the change"
+git push -u origin feature/short-task-name
+```
+
+然后创建 Pull Request，等待 CI 通过再合并。更详细的 Git 解释见
+`docs/git_quickstart.md`。
+
+## 当前能力边界
+
+已经具备：
+
+- NAVSIM mini 数据完整性检查；
+- 固定版本 DiffusionDrive 官方推理和 PDM 评测；
+- 固定随机种子、重复运行比较、耗时和显存记录；
+- DrivingBatch V1 数据契约和 NAVSIM 单场景适配。
+
+尚未具备：
+
+- 平台自有训练入口；
+- 可切换的 Regression/Anchor/Diffusion/Flow Planner；
+- 闭环 CARLA/Bench2Drive；
+- 实车运行时。
+
+因此，新成员目前可以可靠复现实验和参与数据/接口开发，但不能把本仓库理解为已经完成的整车
+自动驾驶软件。

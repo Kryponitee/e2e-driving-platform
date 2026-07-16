@@ -11,8 +11,8 @@
 | E2E-001 | DOING | 确认开发机软硬件环境 | 记录OS、GPU、驱动、CUDA、Python和磁盘空间 |
 | E2E-002 | TODO | 选择并固定PyTorch版本 | 最小CPU/GPU张量测试通过 |
 | E2E-003 | DOING | 确定数据与checkpoint存储位置 | 文档包含路径、权限、备份和命名规范 |
-| E2E-004 | DOING | 固定NAVSIM与DiffusionDrive上游commit | `third_party`清单记录仓库、commit、许可证 |
-| E2E-005 | TODO | 冻结坐标和轨迹约定 | `docs/data_contract.md`中待办全部确认 |
+| E2E-004 | DONE | 固定NAVSIM与DiffusionDrive上游commit | `third_party`清单记录仓库、commit、许可证 |
+| E2E-005 | DONE | 冻结坐标和轨迹约定 | `docs/data_contract.md`中待办全部确认 |
 
 ## P1：NAVSIM最小链路
 
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | E2E-101 | TODO | 编写NAVSIM环境安装说明 | 新环境按说明可完成导入 |
 | E2E-102 | DONE | 编写数据完整性检查工具 | 能报告缺失文件和样本数量 |
-| E2E-103 | TODO | 实现NAVSIM数据适配器 | 契约测试验证输出`DrivingBatch` |
+| E2E-103 | DONE | 实现NAVSIM数据适配器 | 契约测试验证输出`DrivingBatch` |
 | E2E-104 | DONE | 跑通小规模官方推理 | 保存配置、commit、日志和指标 |
 | E2E-105 | TODO | 建立轨迹可视化 | 能显示GT与预测轨迹及关键元数据 |
 | E2E-106 | DONE | 固定随机种子并验证10场景稳定性 | 重复运行一致，10场景生成指标与资源报告 |

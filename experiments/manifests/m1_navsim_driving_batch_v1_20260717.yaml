@@ -1,0 +1,51 @@
+validation: m1_navsim_driving_batch_v1_20260717
+status: passed
+owner: liuxiaobo
+platform_validation_commit: 71ef0ab
+
+runtime:
+  machine: server_3090
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  command: >-
+    python tools/navsim/inspect_driving_batch.py
+    --upstream-root third_party/checkouts/DiffusionDrive-official
+    --data-root /mnt/datasets/navsim_mini
+    --map-root /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+    --camera-history current
+
+source:
+  dataset: navsim_mini
+  upstream: DiffusionDrive-compatible NAVSIM
+  upstream_commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+  log_name: 2021.06.09.17.37.09_veh-12_00404_00864
+  scene_token: 31d1a5ef53395a60
+  token: 7e4cf06f72045994
+  map_name: us-nv-las-vegas-strip
+
+contract:
+  version: "1.0"
+  coordinate_frame: current_ego_rear_axle
+  axes: x_forward_y_left_yaw_counter_clockwise
+  ego_history_shape: [1, 4, 7]
+  target_trajectory_shape: [1, 10, 3]
+  camera_mask_shape: [1, 4, 8]
+  camera_payload_container: "[batch][time][camera]"
+  valid_camera_images: 8
+  camera_image_shape: [1080, 1920, 3]
+  camera_image_dtype: uint8
+  intrinsics_shape: [1, 4, 8, 3, 3]
+  extrinsics_shape: [1, 4, 8, 4, 4]
+  history_interval_s: 0.49976205825805664
+  future_interval_s: 0.5
+  route_roadblock_count: 31
+
+checks:
+  python_39_import: passed
+  driving_batch_validation: passed
+  camera_missingness_masked: passed
+  raw_camera_payload_sparse: passed
+  gpu_required: false
+  files_written: false
+
+conclusion: A real NAVSIM scene was converted to DrivingBatch V1 without importing NAVSIM into the platform core.

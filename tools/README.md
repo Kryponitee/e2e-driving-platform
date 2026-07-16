@@ -7,6 +7,7 @@
 ```text
 tools/setup/sync_diffusiondrive.sh
 tools/navsim/check_data.py
+tools/navsim/inspect_driving_batch.py
 tools/navsim/run_diffusiondrive_smoke.sh
 tools/navsim/run_diffusiondrive_stability.sh
 tools/navsim/summarize_pdm_runs.py
