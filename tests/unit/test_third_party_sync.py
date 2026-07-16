@@ -15,3 +15,5 @@ def test_diffusiondrive_sync_matches_manifest() -> None:
     assert f'DIFFUSIONDRIVE_REPOSITORY="{manifest["repository"]}"' in script
     assert f'DIFFUSIONDRIVE_COMMIT="{manifest["commit"]}"' in script
     assert manifest["checkout_path"].endswith("DiffusionDrive-official")
+    assert 'SYNC_FETCH:-0' in script
+    assert 'cat-file -e "${DIFFUSIONDRIVE_COMMIT}^{commit}"' in script

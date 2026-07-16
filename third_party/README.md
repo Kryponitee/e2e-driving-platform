@@ -16,6 +16,12 @@ third_party/
 bash tools/setup/sync_diffusiondrive.sh
 ```
 
+固定commit已经存在时，脚本不需要联网。需要主动刷新远端引用时：
+
+```bash
+SYNC_FETCH=1 bash tools/setup/sync_diffusiondrive.sh
+```
+
 脚本只操作：
 
 ```text

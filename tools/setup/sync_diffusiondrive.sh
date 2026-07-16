@@ -31,7 +31,15 @@ if ! git -C "${TARGET}" diff --quiet || ! git -C "${TARGET}" diff --cached --qui
   exit 2
 fi
 
-git -C "${TARGET}" fetch --prune origin
+if [[ "${SYNC_FETCH:-0}" == "1" ]]; then
+  git -C "${TARGET}" fetch --prune origin
+fi
+
+if ! git -C "${TARGET}" cat-file -e "${DIFFUSIONDRIVE_COMMIT}^{commit}" 2>/dev/null; then
+  echo "Pinned commit is missing locally; fetching it from origin."
+  git -C "${TARGET}" fetch origin "${DIFFUSIONDRIVE_COMMIT}"
+fi
+
 git -C "${TARGET}" checkout --detach "${DIFFUSIONDRIVE_COMMIT}"
 
 actual_commit="$(git -C "${TARGET}" rev-parse HEAD)"
