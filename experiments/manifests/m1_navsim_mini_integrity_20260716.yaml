@@ -1,0 +1,29 @@
+validation: m1_navsim_mini_integrity_20260716
+status: passed
+owner: liuxiaobo
+platform_validation_commit: 9309cac
+
+runtime:
+  machine: server_3090
+  command: conda run -n diffusiondrive python tools/navsim/check_data.py --require-assets
+
+dataset:
+  name: navsim_mini
+  split: mini
+  data_root: "server_3090:/mnt/datasets/navsim_mini"
+  map_root: "server_3090:/mnt/datasets/nuplan_maps/nuplan-maps-v1.0"
+
+assets:
+  checkpoint: diffusiondrive_navsim_88p1_PDMS.pth
+  anchors: kmeans_navsim_traj_20.npy
+
+counts:
+  log_files: 64
+  sensor_scenarios: 64
+  empty_log_files: 0
+  incomplete_sensor_scenarios: 0
+  empty_sensor_components: 0
+
+errors: []
+warnings: []
+conclusion: NAVSIM mini, nuPlan maps, DiffusionDrive checkpoint, and anchors passed the read-only integrity check.

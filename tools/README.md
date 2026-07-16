@@ -6,6 +6,7 @@
 
 ```text
 tools/setup/sync_diffusiondrive.sh
+tools/navsim/check_data.py
 tools/navsim/run_diffusiondrive_smoke.sh
 ```
 

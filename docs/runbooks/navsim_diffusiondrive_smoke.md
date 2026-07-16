@@ -43,6 +43,15 @@ export EXPERIMENT_NAME=m1_diffusiondrive_navmini_one_scene
 bash tools/setup/sync_diffusiondrive.sh
 ```
 
+运行只读数据完整性检查：
+
+```bash
+python tools/navsim/check_data.py --require-assets
+```
+
+检查工具会验证日志和传感器场景数量、日志与场景名称对应关系、每个场景的8路相机和点云、
+地图元数据、checkpoint及anchor。它只读取文件，不修改数据。
+
 `NUPLAN_MAP_ROOT`必须直接包含`nuplan-maps-v1.0.json`。如果地图外层还有一个
 `nuplan-maps-v1.0/`目录，应把变量指向内层目录。
 
