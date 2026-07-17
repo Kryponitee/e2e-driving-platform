@@ -5,12 +5,13 @@
 配置组：
 
 ```text
-dataset/ experiment/ machines/ local/
+dataset/ environment/ experiment/ machines/ local/
 ```
 
 其中：
 
 - `dataset/`保存可公开的数据集结构和环境变量约定。
+- `environment/`保存平台公共Python/PyTorch/CUDA环境定义。
 - `experiment/`保存可复现的实验参数。
 - `machines/`保存不含密码和个人路径的机器配置示例。
 - `local/`保存真实服务器路径，除示例文件外不进入Git。

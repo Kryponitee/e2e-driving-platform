@@ -1,0 +1,18 @@
+name: server_4090
+role: training-and-parallel-experiments
+
+compute:
+  gpu_type: RTX_4090
+  gpu_count: 8
+  gpu_memory_mib: 24564
+  compute_capability: "8.9"
+  preferred_gpu: auto
+
+# 这里只展示字段结构。真实路径写入configs/local/server_4090.yaml。
+paths:
+  workspace: /path/to/workspace
+  platform_root: /path/to/workspace/e2e-driving-platform
+  navsim_data_root: /path/to/navsim_mini
+  nuplan_map_root: /path/to/nuplan-maps-v1.0
+  checkpoint_root: /path/to/checkpoints
+  output_root: /path/to/experiment_outputs

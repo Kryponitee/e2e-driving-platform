@@ -1,0 +1,16 @@
+name: e2e-platform
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+# Install the official cu121 wheels, then the repository itself:
+#   conda run -n e2e-platform python -m pip install \
+#     --requirement configs/environment/torch-cu121.txt
+#   conda run -n e2e-platform python -m pip install -e ".[dev]"
+#
+# Keep paper-reproduction environments such as `diffusiondrive` separate. They
+# intentionally retain their upstream PyTorch/CUDA versions.

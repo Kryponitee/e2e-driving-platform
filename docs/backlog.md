@@ -8,8 +8,8 @@
 
 | ID | 状态 | 任务 | 验收条件 |
 |---|---|---|---|
-| E2E-001 | DOING | 确认开发机软硬件环境 | 记录OS、GPU、驱动、CUDA、Python和磁盘空间 |
-| E2E-002 | TODO | 选择并固定PyTorch版本 | 最小CPU/GPU张量测试通过 |
+| E2E-001 | DONE | 确认开发机软硬件环境 | 记录OS、GPU、驱动、CUDA、Python和磁盘空间 |
+| E2E-002 | DONE | 以10×3090和8×4090为基准选择并固定PyTorch/CUDA版本 | 两台机器的CPU、单卡GPU与最小多卡通信测试通过 |
 | E2E-003 | DOING | 确定数据与checkpoint存储位置 | 文档包含路径、权限、备份和命名规范 |
 | E2E-004 | DONE | 固定NAVSIM与DiffusionDrive上游commit | `third_party`清单记录仓库、commit、许可证 |
 | E2E-005 | DONE | 冻结坐标和轨迹约定 | `docs/data_contract.md`中待办全部确认 |

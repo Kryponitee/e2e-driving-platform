@@ -6,6 +6,8 @@
 
 ```text
 tools/setup/sync_diffusiondrive.sh
+tools/setup/check_torch_environment.py
+tools/setup/check_torch_distributed.py
 tools/navsim/check_data.py
 tools/navsim/inspect_driving_batch.py
 tools/navsim/run_reference_encoders.py

@@ -41,6 +41,7 @@
 ```text
 configs/
 ├── dataset/       数据集结构和环境变量约定
+├── environment/   Python、PyTorch与CUDA runtime共同基线
 ├── experiment/    一次实验使用哪些组件和参数
 ├── machines/      可公开的机器配置示例
 └── local/         真实机器路径；默认不提交

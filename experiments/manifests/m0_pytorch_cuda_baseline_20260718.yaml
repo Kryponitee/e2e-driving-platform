@@ -1,0 +1,60 @@
+validation: m0_pytorch_cuda_baseline_20260718
+status: passed
+owner: liuxiaobo
+platform_validation_commit: e91d944
+
+baseline:
+  python: "3.10"
+  torch: 2.5.1+cu121
+  torchvision: 0.20.1+cu121
+  torch_cuda: "12.1"
+  cudnn: 9.1.0
+  nccl: 2.21.5
+  install_source: https://download.pytorch.org/whl/cu121
+
+machines:
+  server_3090:
+    gpu: 10x NVIDIA GeForce RTX 3090
+    driver: 535.247.01
+    python: 3.10.20
+    inventory: passed
+    cpu_math: passed
+    single_gpu_math: passed
+    single_gpu_physical_index: 5
+    unit_tests: 34 passed
+    ruff: passed
+    distributed_nccl: passed
+    distributed_gpu_physical_indices: [5, 2]
+    distributed_world_size: 2
+    distributed_all_reduce_result: 3.0
+    distributed_log: >-
+      /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e002_pytorch_baseline_e91d944/server_3090_nccl_gpu5_gpu2.log
+    artifacts_root: >-
+      /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e002_pytorch_baseline_40c0af7
+  server_4090:
+    gpu: 8x NVIDIA GeForce RTX 4090
+    driver: 535.247.01
+    python: 3.10.14
+    inventory: passed
+    cpu_math: passed
+    single_gpu_math: passed
+    single_gpu_physical_index: 0
+    unit_tests: 34 passed
+    ruff: passed
+    distributed_nccl: passed
+    distributed_gpu_physical_indices: [0, 1]
+    distributed_world_size: 2
+    distributed_all_reduce_result: 3.0
+    distributed_log: >-
+      /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e002_pytorch_baseline_e91d944/server_4090_nccl_gpu0_gpu1.log
+    artifacts_root: >-
+      /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e002_pytorch_baseline_40c0af7
+
+known_failures:
+  - Conda PyTorch 2.5.1 resolved MKL 2025.0 and failed to import with undefined symbol iJIT_NotifyEvent.
+  - The 8x4090 base Conda installation prints a broken conda-libmamba-solver QueryFormat warning; classic solver still works.
+
+conclusion: >-
+  The common official cu121 wheel baseline passed inventory, CPU, single-GPU,
+  real two-GPU NCCL, unit-test, and lint checks on both servers and is accepted
+  as the platform environment baseline.
