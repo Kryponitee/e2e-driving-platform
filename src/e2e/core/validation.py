@@ -9,10 +9,12 @@ import numpy as np
 from .contracts import (
     DRIVING_BATCH_VERSION,
     EGO_HISTORY_FEATURES,
+    PLANNER_INPUT_VERSION,
     TRAJECTORY_COORDINATE_FRAME,
     TRAJECTORY_FEATURES,
     TRAJECTORY_SET_VERSION,
     DrivingBatch,
+    PlannerInput,
     TrajectorySet,
 )
 
@@ -283,6 +285,11 @@ def validate_trajectory_set(output: TrajectorySet) -> None:
 def describe_trajectory_set(output: TrajectorySet) -> dict[str, Any]:
     """Return a JSON-serializable summary without dumping trajectory values."""
 
+    scalar_diagnostics = {
+        key: value.item() if isinstance(value, np.generic) else value
+        for key, value in output.diagnostics.items()
+        if isinstance(value, (str, int, float, bool, np.generic)) or value is None
+    }
     return {
         "contract_version": TRAJECTORY_SET_VERSION,
         "coordinate_frame": TRAJECTORY_COORDINATE_FRAME,
@@ -294,4 +301,102 @@ def describe_trajectory_set(output: TrajectorySet) -> dict[str, Any]:
         "valid_pose_counts": output.valid_mask.sum(axis=2).tolist(),
         "metadata": output.metadata,
         "diagnostic_keys": sorted(output.diagnostics),
+        "diagnostics": scalar_diagnostics,
+    }
+
+
+def validate_planner_input(inputs: PlannerInput) -> None:
+    """Raise ``ValueError`` when PlannerInput violates the inference V1 contract."""
+
+    arrays = (
+        ("ego_history", inputs.ego_history, np.float32),
+        ("ego_history_mask", inputs.ego_history_mask, np.bool_),
+        ("history_timestamps", inputs.history_timestamps, np.float32),
+        ("future_timestamps", inputs.future_timestamps, np.float32),
+    )
+    for name, array, dtype in arrays:
+        if not isinstance(array, np.ndarray):
+            raise ValueError(f"{name} must be a numpy array")
+        if array.dtype != dtype:
+            raise ValueError(f"{name} must use {dtype.__name__}, got {array.dtype}")
+
+    _require_shape(
+        "ego_history",
+        inputs.ego_history,
+        (None, None, len(EGO_HISTORY_FEATURES)),
+    )
+    batch_size, history_frames, _ = inputs.ego_history.shape
+    if batch_size == 0 or history_frames == 0:
+        raise ValueError("planner input must have non-empty batch and history axes")
+    _require_shape(
+        "ego_history_mask",
+        inputs.ego_history_mask,
+        (batch_size, history_frames),
+    )
+    _require_shape(
+        "history_timestamps",
+        inputs.history_timestamps,
+        (batch_size, history_frames),
+    )
+    _require_shape("future_timestamps", inputs.future_timestamps, (batch_size, None))
+    if inputs.future_timestamps.shape[1] == 0:
+        raise ValueError("planner input must request at least one future timestamp")
+
+    if not np.all(inputs.ego_history_mask[:, -1]):
+        raise ValueError("the latest ego state must be valid")
+    valid_history = inputs.ego_history[inputs.ego_history_mask]
+    if not np.all(np.isfinite(valid_history)):
+        raise ValueError("valid ego history states must be finite")
+    if not np.allclose(inputs.ego_history[:, -1, :3], 0.0, atol=1e-4):
+        raise ValueError("the latest ego pose must be the local origin [0, 0, 0]")
+
+    if not np.all(np.isfinite(inputs.history_timestamps)):
+        raise ValueError("history timestamps must be finite")
+    if not np.allclose(inputs.history_timestamps[:, -1], 0.0, atol=1e-6):
+        raise ValueError("the latest history timestamp must be 0 seconds")
+    if np.any(np.diff(inputs.history_timestamps, axis=1) < 0):
+        raise ValueError("history timestamps must be non-decreasing")
+    if not np.all(np.isfinite(inputs.future_timestamps)):
+        raise ValueError("future timestamps must be finite")
+    if np.any(inputs.future_timestamps <= 0):
+        raise ValueError("future timestamps must be positive")
+    if np.any(np.diff(inputs.future_timestamps, axis=1) <= 0):
+        raise ValueError("future timestamps must be strictly increasing")
+
+    if len(inputs.route) != batch_size:
+        raise ValueError("route must contain one roadblock-id list per batch item")
+    if len(inputs.metadata) != batch_size:
+        raise ValueError("metadata must contain one dictionary per batch item")
+    for metadata in inputs.metadata:
+        if not isinstance(metadata, dict):
+            raise ValueError("each planner input metadata item must be a dictionary")
+        if metadata.get("planner_input_version") != PLANNER_INPUT_VERSION:
+            raise ValueError(
+                f"metadata.planner_input_version must be {PLANNER_INPUT_VERSION!r}"
+            )
+        if metadata.get("coordinate_frame") != TRAJECTORY_COORDINATE_FRAME:
+            raise ValueError(
+                f"metadata.coordinate_frame must be {TRAJECTORY_COORDINATE_FRAME!r}"
+            )
+
+
+def describe_planner_input(inputs: PlannerInput) -> dict[str, Any]:
+    """Return a JSON-serializable summary proving labels are not exposed."""
+
+    return {
+        "planner_input_version": PLANNER_INPUT_VERSION,
+        "scene_fields": {
+            "bev_features": inputs.scene.bev_features is not None,
+            "image_features": inputs.scene.image_features is not None,
+            "tokens": inputs.scene.tokens is not None,
+            "valid_mask": inputs.scene.valid_mask is not None,
+            "auxiliary_keys": sorted(inputs.scene.auxiliary),
+        },
+        "ego_history": _array_description(inputs.ego_history),
+        "ego_history_mask": _array_description(inputs.ego_history_mask),
+        "history_timestamps": _array_description(inputs.history_timestamps),
+        "future_timestamps": _array_description(inputs.future_timestamps),
+        "route_lengths": [len(route) for route in inputs.route],
+        "metadata": inputs.metadata,
+        "contains_future_ground_truth": False,
     }

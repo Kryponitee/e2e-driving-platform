@@ -28,6 +28,7 @@
 | `docs/backlog.md` | 记录当前可执行任务及状态 |
 | `docs/data_contract.md` | 定义`DrivingBatch`输入数据约定 |
 | `docs/trajectory_contract.md` | 定义所有Planner统一输出的`TrajectorySet V1`约定 |
+| `docs/planner_interface.md` | 定义无GT泄漏的Planner输入、调用和运行门禁 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |
 | `CONTRIBUTING.md` | 说明分支、提交、测试和PR协作规则 |

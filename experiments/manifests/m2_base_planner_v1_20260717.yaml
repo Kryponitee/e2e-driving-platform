@@ -1,0 +1,73 @@
+validation: m2_base_planner_v1_20260717
+status: passed
+owner: liuxiaobo
+platform_validation_commit: 29d96e8
+
+runtime:
+  machine: server_3090
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  gpu_required: false
+
+source:
+  dataset: navsim_mini
+  token: fc4ab990e1dc5729
+  map_name: us-nv-las-vegas-strip
+  history_frames: 4
+  future_frames: 10
+  route_roadblocks: 33
+
+planner_input:
+  version: "1.0"
+  contains_future_ground_truth: false
+  ego_history_shape: [1, 4, 7]
+  ego_history_dtype: float32
+  history_timestamps_shape: [1, 4]
+  future_timestamps_shape: [1, 10]
+  scene_representation_features_present: false
+
+planner:
+  name: constant_velocity
+  learned: false
+  assumption: constant_ego_frame_velocity
+  output_contract: TrajectorySet_V1
+  trajectories_shape: [1, 1, 10, 3]
+  scores_shape: [1, 1]
+  selected_index: 0
+  valid_pose_count: 10
+  host_wall_latency_ms: 0.06729877662255764
+  latency_scope: planner_predict_only_without_encoder_or_device_synchronization
+
+command: >-
+  conda run -n diffusiondrive python tools/navsim/run_constant_velocity.py
+  --upstream-root "$HOME/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official"
+  --data-root /mnt/datasets/navsim_mini
+  --map-root /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+  --output-dir /mnt/datasets/liuxiaobo/e2e-platform/experiments/m2_base_planner_29d96e8
+  --token fc4ab990e1dc5729
+
+checks:
+  local_unit_tests: "27 passed"
+  local_ruff: passed
+  planner_input_validation: passed
+  trajectory_set_validation: passed
+  non_trajectory_output_rejection: passed
+  mismatched_timestamp_rejection: passed
+  visual_review: passed
+
+outputs:
+  root: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m2_base_planner_29d96e8"
+  visualization_png:
+    file: fc4ab990e1dc5729.png
+    sha256: 9c91cf012b604f1d084911b51784b46aba9572f88c43bf7066626e736f1e0225
+  visualization_json:
+    file: fc4ab990e1dc5729.json
+    sha256: ec8ffcdda8191d82f6325857f42871bd16624a45b174a745bef88aae573af3da
+  prediction_npy:
+    file: fc4ab990e1dc5729.prediction.npy
+    sha256: bf8e44e2acaeff106b45d52c3c06dfdaf6c86df967b5230414c3896b0b6575be
+  trajectory_set_json:
+    file: fc4ab990e1dc5729.trajectory_set.json
+    sha256: db7c8e0fb779c6444cdf2858b44e104370eac88b9792644fee6d57eea91649a5
+
+conclusion: BasePlanner V1 ran on a real NAVSIM scene without exposing future ground truth and produced a validated TrajectorySet through the shared runner.

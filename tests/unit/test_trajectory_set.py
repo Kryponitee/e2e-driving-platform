@@ -65,6 +65,7 @@ def test_trajectory_set_description_does_not_dump_poses() -> None:
     assert summary["selected_index"] == [1, 0]
     assert summary["valid_pose_counts"] == [[3, 3], [3, 3]]
     assert summary["diagnostic_keys"] == ["latency_ms"]
+    assert summary["diagnostics"] == {"latency_ms": 5.0}
 
 
 def test_trajectory_set_rejects_wrong_dtype() -> None:

@@ -31,7 +31,7 @@
 |---|---|---|---|
 | E2E-200 | DONE | 冻结`TrajectorySet V1`契约 | 数据类、验证器、文档和真实预测验收通过 |
 | E2E-201 | TODO | 定义BaseEncoder接口 | 两种mock encoder通过契约测试 |
-| E2E-202 | TODO | 定义BasePlanner接口 | Planner输出统一`TrajectorySet` |
+| E2E-202 | DONE | 定义BasePlanner接口 | Planner输出统一`TrajectorySet` |
 | E2E-203 | TODO | 实现回归式Planner | 可训练、保存、加载和评测 |
 | E2E-204 | TODO | 实现Anchor Planner | 与回归Planner使用同一运行入口 |
 | E2E-205 | TODO | 接入Diffusion Planner | 不修改数据与评测模块即可切换 |

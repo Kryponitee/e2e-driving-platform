@@ -9,6 +9,7 @@ import numpy as np
 import numpy.typing as npt
 
 DRIVING_BATCH_VERSION = "1.0"
+PLANNER_INPUT_VERSION = "1.0"
 TRAJECTORY_SET_VERSION = "1.0"
 TRAJECTORY_COORDINATE_FRAME = "current_ego_rear_axle"
 EGO_HISTORY_FEATURES = (
@@ -57,6 +58,19 @@ class SceneRepresentation:
     tokens: Any | None = None
     valid_mask: Any | None = None
     auxiliary: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class PlannerInput:
+    """Inference-only input exposed to planners without future ground truth."""
+
+    scene: SceneRepresentation
+    ego_history: npt.NDArray[np.float32]
+    ego_history_mask: npt.NDArray[np.bool_]
+    history_timestamps: npt.NDArray[np.float32]
+    route: list[list[str]]
+    future_timestamps: npt.NDArray[np.float32]
+    metadata: list[dict[str, Any]]
 
 
 @dataclass
