@@ -26,7 +26,8 @@
 ## 快速开始
 
 仓库目前是私有仓库。第一次使用前，请先确认自己的 GitHub 账号已经获得仓库访问权限，
-并在电脑上安装 [Git](https://git-scm.com/downloads) 和 Python 3.9 或更高版本。
+并安装 [Git](https://git-scm.com/downloads)。普通电脑开发需要Python 3.9或更高版本；
+课题组GPU服务器使用Conda 24.x管理固定的`e2e-platform`环境。
 
 ### 1. 克隆仓库
 
@@ -39,6 +40,34 @@ cd e2e-driving-platform
 数据集、checkpoint 和服务器实验输出不会被下载，因为这些大文件不存放在 Git 中。
 
 ### 2. 创建并安装开发环境
+
+先按使用位置选择一种方式，不需要同时创建Conda和`.venv`。
+
+#### A. 课题组GPU服务器：使用Conda（推荐）
+
+10×3090和8×4090服务器已经建好`e2e-platform`，不要重复创建或覆盖。先检查：
+
+```bash
+conda --version
+conda env list
+conda run -n e2e-platform python --version
+```
+
+两台基准机已验证Conda 24.x；环境内统一使用Python 3.10、PyTorch 2.5.1和CUDA 12.1。
+如果是在一台全新的独立Linux服务器上首次创建环境，才运行：
+
+```bash
+CONDA_SOLVER=classic conda env create \
+  --file configs/environment/platform-cu121.yaml
+conda run -n e2e-platform python -m pip install \
+  --requirement configs/environment/torch-cu121.txt
+conda run -n e2e-platform python -m pip install -e ".[dev]"
+```
+
+Conda负责隔离Python环境，PyTorch仍使用配置中固定的官方cu121 wheel。精确环境版本和原因见
+[`docs/environment_baseline.md`](docs/environment_baseline.md)。
+
+#### B. 普通电脑：使用`.venv`
 
 Linux/macOS：
 
@@ -58,13 +87,17 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-`.venv` 是仓库专用的 Python 环境；`pip install -e ".[dev]"` 会以可编辑方式安装平台代码、
-测试工具和可视化依赖。
+`.venv` 是仓库专用的轻量Python环境；`pip install -e ".[dev]"` 会以可编辑方式安装平台代码、
+测试工具和可视化依赖。它适合不运行GPU基线的普通电脑开发。
 
 ### 3. 验证仓库
 
 ```bash
-pytest
+# Conda服务器环境
+conda run -n e2e-platform python -m pytest
+
+# 已激活.venv的普通电脑
+python -m pytest
 ```
 
 看到全部测试通过，说明本机已经可以参与平台核心代码开发。这套快速开始不会下载数据集、

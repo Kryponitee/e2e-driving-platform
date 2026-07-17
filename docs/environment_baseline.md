@@ -27,12 +27,17 @@
 
 | 组件 | 版本 |
 |---|---|
+| Conda | 24.x（3090验证24.1.2；4090验证24.11.3） |
 | Conda环境名 | `e2e-platform` |
 | Python | 3.10 |
 | PyTorch | 2.5.1 |
 | torchvision | 0.20.1 |
 | PyTorch CUDA runtime | 12.1 |
 | 安装源 | PyTorch官方cu121 wheel |
+
+Conda只负责创建和隔离环境，因此冻结24.x主版本而不要求两台机器使用相同小版本。模型运行时
+由后续各行和配置文件精确固定。创建环境统一设置`CONDA_SOLVER=classic`，以绕开8×4090
+机器base环境已知的`conda-libmamba-solver QueryFormat`警告。
 
 选择CUDA 12.1是因为两台机器的535驱动均满足CUDA 12.x最低驱动要求，同时4090现有
 `lxb_edm1`环境已经能够加载`torch 2.5.1+cu121`并识别8张GPU。PyTorch官方提供该组合
