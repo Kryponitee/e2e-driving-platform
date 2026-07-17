@@ -7,7 +7,8 @@
 - 仓库、PR、CI和实验清单体系已经建立。
 - NAVSIM mini数据检查、DiffusionDrive官方推理与PDM评测已经跑通。
 - 固定seed的10场景重复评测已实现完全一致。
-- `M1：NAVSIM基线`已经完成；`M2`已建立`TrajectorySet V1`与`BasePlanner V1`接口。
+- `M1：NAVSIM基线`已经完成；`M2`已建立`BaseEncoder V1`、`BasePlanner V1`与
+  `TrajectorySet V1`接口。
 - 新成员入口见 [`docs/getting_started.md`](docs/getting_started.md)。
 - 当前执行计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 - 可执行任务见 [`docs/backlog.md`](docs/backlog.md)。

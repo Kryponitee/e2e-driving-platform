@@ -28,6 +28,7 @@
 ## M2：规划器基准平台
 
 - [x] 冻结第一版`TrajectorySet`契约。
+- [x] 建立无GT泄漏的`BaseEncoder`统一输入、输出与验证门禁。
 - [x] 建立无GT泄漏的`BasePlanner`统一调用与验证门禁。
 - [ ] 实现回归式Planner。
 - [ ] 实现Anchor Planner。

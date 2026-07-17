@@ -8,6 +8,7 @@
 tools/setup/sync_diffusiondrive.sh
 tools/navsim/check_data.py
 tools/navsim/inspect_driving_batch.py
+tools/navsim/run_reference_encoders.py
 tools/navsim/run_constant_velocity.py
 tools/navsim/visualize_scene.py
 tools/navsim/run_diffusiondrive_smoke.sh
@@ -19,3 +20,6 @@ tools/navsim/summarize_pdm_runs.py
 
 - [DiffusionDrive 最小推理与评测](../docs/runbooks/navsim_diffusiondrive_smoke.md)
 - [NAVSIM 场景与轨迹可视化](../docs/runbooks/navsim_scene_visualization.md)
+
+`navsim/run_reference_encoders.py`在一个真实NAVSIM场景上通过同一个`run_encoder`入口
+切换两种参考Encoder，并把无GT输入与特征形状摘要写到外部实验目录。

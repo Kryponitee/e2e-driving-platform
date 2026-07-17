@@ -8,4 +8,5 @@
 - Core data contracts for E2E components.
 - Roadmap, backlog, architecture, and experiment templates.
 - GitHub task, experiment, bug, PR, and CI templates.
-
+- Framework-neutral `BaseEncoder V1`, observable-only `EncoderInput`, validated
+  `SceneRepresentation`, and two deterministic reference encoders.

@@ -27,6 +27,7 @@
 | `docs/roadmap.md` | 定义M0到M5各阶段目标和验收条件 |
 | `docs/backlog.md` | 记录当前可执行任务及状态 |
 | `docs/data_contract.md` | 定义`DrivingBatch`输入数据约定 |
+| `docs/encoder_interface.md` | 定义无GT泄漏的Encoder输入、场景特征和调用门禁 |
 | `docs/trajectory_contract.md` | 定义所有Planner统一输出的`TrajectorySet V1`约定 |
 | `docs/planner_interface.md` | 定义无GT泄漏的Planner输入、调用和运行门禁 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |

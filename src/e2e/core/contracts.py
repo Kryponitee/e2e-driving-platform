@@ -9,7 +9,9 @@ import numpy as np
 import numpy.typing as npt
 
 DRIVING_BATCH_VERSION = "1.0"
+ENCODER_INPUT_VERSION = "1.0"
 PLANNER_INPUT_VERSION = "1.0"
+SCENE_REPRESENTATION_VERSION = "1.0"
 TRAJECTORY_SET_VERSION = "1.0"
 TRAJECTORY_COORDINATE_FRAME = "current_ego_rear_axle"
 EGO_HISTORY_FEATURES = (
@@ -50,14 +52,49 @@ class DrivingBatch:
 
 
 @dataclass
+class EncoderInput:
+    """Observable-only input exposed to interchangeable scene encoders.
+
+    Image arrays are passed by reference to avoid duplicating multi-camera payloads.
+    Encoders must treat them as read-only. All other dense arrays are defensive copies
+    produced by :func:`build_encoder_input`.
+    """
+
+    images: list[list[list[npt.NDArray[Any] | None]]]
+    camera_mask: npt.NDArray[np.bool_]
+    intrinsics: npt.NDArray[np.float32] | None
+    extrinsics: npt.NDArray[np.float32] | None
+    camera_names: tuple[str, ...]
+    ego_history: npt.NDArray[np.float32]
+    ego_history_mask: npt.NDArray[np.bool_]
+    history_timestamps: npt.NDArray[np.float32]
+    route: list[list[str]]
+    metadata: list[dict[str, Any]]
+    sensors: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class SceneRepresentation:
-    """Encoder output consumed by interchangeable planners and critics."""
+    """Framework-neutral encoder output consumed by planners and critics.
+
+    V1 supports three complementary feature layouts. An encoder must populate at
+    least one when returned through ``run_encoder``:
+
+    - ``tokens``: ``[B, N, D]`` canonical tokens;
+    - ``bev_features``: ``[B, C, H, W]`` spatial BEV feature maps;
+    - ``image_features``: ``[B, T, C, D]`` pooled camera-time features.
+
+    Feature objects deliberately use ``Any`` so adapters can preserve PyTorch/JAX
+    tensors and their gradients instead of converting them to NumPy at the boundary.
+    """
 
     bev_features: Any | None = None
     image_features: Any | None = None
     tokens: Any | None = None
     valid_mask: Any | None = None
+    metadata: list[dict[str, Any]] = field(default_factory=list)
     auxiliary: dict[str, Any] = field(default_factory=dict)
+    diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

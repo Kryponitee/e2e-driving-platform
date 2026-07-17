@@ -1,0 +1,67 @@
+validation: m2_base_encoder_v1_20260717
+status: passed
+owner: liuxiaobo
+platform_validation_commit: 42baae9
+
+runtime:
+  machine: server_3090
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  gpu_required: false
+
+source:
+  dataset: navsim_mini
+  token: 7e4cf06f72045994
+  map_name: us-nv-las-vegas-strip
+  history_frames: 4
+  cameras: 8
+  valid_images: 8
+  image_shape: [1080, 1920, 3]
+  image_dtype: uint8
+
+encoder_input:
+  version: "1.0"
+  contains_future_ground_truth: false
+  camera_mask_shape: [1, 4, 8]
+  ego_history_shape: [1, 4, 7]
+  history_timestamps_shape: [1, 4]
+  intrinsics_shape: [1, 4, 8, 3, 3]
+  extrinsics_shape: [1, 4, 8, 4, 4]
+
+encoders:
+  - name: ego_history_reference
+    learned: false
+    output: tokens
+    tokens_shape: [1, 4, 7]
+    valid_mask_shape: [1, 4]
+    host_wall_latency_ms: 0.021523796021938324
+  - name: camera_statistics_reference
+    learned: false
+    output: tokens
+    tokens_shape: [1, 32, 6]
+    valid_mask_shape: [1, 32]
+    valid_tokens: 8
+    host_wall_latency_ms: 1097.4872349761426
+    latency_note: full-resolution CPU reference operation, not a model benchmark
+
+command: >-
+  conda run -n diffusiondrive python tools/navsim/run_reference_encoders.py
+  --upstream-root /home/user/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official
+  --data-root /mnt/datasets/navsim_mini
+  --map-root /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+  --output-dir /mnt/datasets/liuxiaobo/e2e-platform/experiments/m2_base_encoder_42baae9
+
+checks:
+  local_unit_tests: "34 passed"
+  local_ruff: passed
+  server_unit_tests: "34 passed"
+  encoder_input_validation: passed
+  scene_representation_validation: passed
+  shared_runner_switching: passed
+  real_navsim_images: passed
+
+outputs:
+  root: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m2_base_encoder_42baae9"
+  summary_json: 7e4cf06f72045994.base_encoder_v1.json
+
+conclusion: Two interchangeable reference encoders consumed one observable-only EncoderInput and produced validated SceneRepresentation V1 outputs from a real NAVSIM scene through the shared runner.
