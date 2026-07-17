@@ -9,8 +9,11 @@ import numpy as np
 from .contracts import (
     DRIVING_BATCH_VERSION,
     EGO_HISTORY_FEATURES,
+    TRAJECTORY_COORDINATE_FRAME,
     TRAJECTORY_FEATURES,
+    TRAJECTORY_SET_VERSION,
     DrivingBatch,
+    TrajectorySet,
 )
 
 
@@ -190,4 +193,105 @@ def describe_driving_batch(batch: DrivingBatch) -> dict[str, Any]:
         "route_lengths": [len(route) for route in batch.route],
         "metadata": batch.metadata,
         "sensor_keys": sorted(batch.sensors),
+    }
+
+
+def validate_trajectory_set(output: TrajectorySet) -> None:
+    """Raise ``ValueError`` when a TrajectorySet violates the V1 contract."""
+
+    arrays = (
+        ("trajectories", output.trajectories, np.float32),
+        ("scores", output.scores, np.float32),
+        ("selected_index", output.selected_index, np.int64),
+        ("timestamps", output.timestamps, np.float32),
+        ("valid_mask", output.valid_mask, np.bool_),
+    )
+    for name, array, dtype in arrays:
+        if not isinstance(array, np.ndarray):
+            raise ValueError(f"{name} must be a numpy array")
+        if array.dtype != dtype:
+            raise ValueError(f"{name} must use {dtype.__name__}, got {array.dtype}")
+
+    _require_shape(
+        "trajectories",
+        output.trajectories,
+        (None, None, None, len(TRAJECTORY_FEATURES)),
+    )
+    batch_size, candidates, future_frames, _ = output.trajectories.shape
+    if batch_size == 0 or candidates == 0 or future_frames == 0:
+        raise ValueError("trajectories must have non-empty batch, candidate, and time axes")
+
+    _require_shape("scores", output.scores, (batch_size, candidates))
+    _require_shape("selected_index", output.selected_index, (batch_size,))
+    _require_shape("timestamps", output.timestamps, (batch_size, future_frames))
+    _require_shape(
+        "valid_mask",
+        output.valid_mask,
+        (batch_size, candidates, future_frames),
+    )
+
+    if not np.all(np.isfinite(output.scores)):
+        raise ValueError("scores must be finite")
+    if not np.all(np.isfinite(output.timestamps)):
+        raise ValueError("timestamps must be finite")
+    if np.any(output.timestamps <= 0):
+        raise ValueError("trajectory timestamps must be positive")
+    if np.any(np.diff(output.timestamps, axis=1) <= 0):
+        raise ValueError("trajectory timestamps must be strictly increasing")
+
+    valid_poses = output.trajectories[output.valid_mask]
+    if not np.all(np.isfinite(valid_poses)):
+        raise ValueError("valid trajectory poses must be finite")
+    if not np.all(np.any(output.valid_mask, axis=2)):
+        raise ValueError("every trajectory candidate must contain a valid pose")
+    if np.any(np.diff(output.valid_mask.astype(np.int8), axis=2) > 0):
+        raise ValueError("valid trajectory poses must form a contiguous prefix")
+
+    if np.any(output.selected_index < 0) or np.any(output.selected_index >= candidates):
+        raise ValueError("selected_index is outside the candidate axis")
+
+    if len(output.metadata) != batch_size:
+        raise ValueError("metadata must contain one dictionary per batch item")
+    if not isinstance(output.diagnostics, dict):
+        raise ValueError("diagnostics must be a dictionary")
+    required_metadata = {
+        "contract_version",
+        "planner_name",
+        "coordinate_frame",
+        "score_type",
+    }
+    for metadata in output.metadata:
+        if not isinstance(metadata, dict):
+            raise ValueError("each trajectory metadata item must be a dictionary")
+        missing = sorted(required_metadata.difference(metadata))
+        if missing:
+            raise ValueError("trajectory metadata is missing: " + ", ".join(missing))
+        if metadata["contract_version"] != TRAJECTORY_SET_VERSION:
+            raise ValueError(
+                f"metadata.contract_version must be {TRAJECTORY_SET_VERSION!r}"
+            )
+        if metadata["coordinate_frame"] != TRAJECTORY_COORDINATE_FRAME:
+            raise ValueError(
+                f"metadata.coordinate_frame must be {TRAJECTORY_COORDINATE_FRAME!r}"
+            )
+        if not isinstance(metadata["planner_name"], str) or not metadata["planner_name"]:
+            raise ValueError("metadata.planner_name must be a non-empty string")
+        if not isinstance(metadata["score_type"], str) or not metadata["score_type"]:
+            raise ValueError("metadata.score_type must be a non-empty string")
+
+
+def describe_trajectory_set(output: TrajectorySet) -> dict[str, Any]:
+    """Return a JSON-serializable summary without dumping trajectory values."""
+
+    return {
+        "contract_version": TRAJECTORY_SET_VERSION,
+        "coordinate_frame": TRAJECTORY_COORDINATE_FRAME,
+        "trajectories": _array_description(output.trajectories),
+        "scores": _array_description(output.scores),
+        "selected_index": output.selected_index.tolist(),
+        "timestamps": _array_description(output.timestamps),
+        "valid_mask": _array_description(output.valid_mask),
+        "valid_pose_counts": output.valid_mask.sum(axis=2).tolist(),
+        "metadata": output.metadata,
+        "diagnostic_keys": sorted(output.diagnostics),
     }

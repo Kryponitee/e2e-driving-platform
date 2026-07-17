@@ -1,0 +1,52 @@
+validation: m2_trajectory_set_v1_20260717
+status: passed
+owner: liuxiaobo
+platform_validation_commit: 4580854
+
+runtime:
+  machine: server_3090
+  conda_environment: diffusiondrive
+  python: 3.9.25
+  gpu_required: false
+
+source:
+  planner: DiffusionDrive_official
+  dataset: navsim_mini
+  token: fc4ab990e1dc5729
+  prediction: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/visualizations/m1_navsim_trajectory_f3cdf70/fc4ab990e1dc5729.prediction.npy"
+  prediction_sha256: be1e23ee3857847108b28c6d5e15e5d1876c8e470cc24f22110e57547a41464e
+
+adapter:
+  input_shape: [8, 3]
+  batch_axis_added: true
+  candidate_axis_added: true
+  sampling_interval_s: 0.5
+  score_type: single_candidate
+  selected_index: 0
+
+trajectory_set:
+  contract_version: "1.0"
+  coordinate_frame: current_ego_rear_axle
+  trajectories_shape: [1, 1, 8, 3]
+  trajectories_dtype: float32
+  scores_shape: [1, 1]
+  scores_dtype: float32
+  selected_index_shape: [1]
+  selected_index_dtype: int64
+  timestamps_shape: [1, 8]
+  timestamps_dtype: float32
+  valid_mask_shape: [1, 1, 8]
+  valid_mask_dtype: bool
+  valid_pose_count: 8
+
+checks:
+  local_unit_tests: "21 passed"
+  local_ruff: passed
+  real_prediction_validation: passed
+  source_prediction_modified: false
+
+output:
+  summary: "server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/m2_trajectory_set_v1_4580854.json"
+  summary_sha256: 8b12177f1a8ffb3a66b5818661195f0b538ef3b42bc35abdd6cf94b4a04e8d7a
+
+conclusion: A real DiffusionDrive prediction satisfies TrajectorySet V1 after adding only the standard batch and candidate axes plus contract metadata.

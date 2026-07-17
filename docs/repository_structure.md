@@ -26,7 +26,8 @@
 | `README.md` | 新成员进入仓库后首先阅读的项目入口 |
 | `docs/roadmap.md` | 定义M0到M5各阶段目标和验收条件 |
 | `docs/backlog.md` | 记录当前可执行任务及状态 |
-| `docs/data_contract.md` | 定义数据、场景表示和轨迹的公共约定 |
+| `docs/data_contract.md` | 定义`DrivingBatch`输入数据约定 |
+| `docs/trajectory_contract.md` | 定义所有Planner统一输出的`TrajectorySet V1`约定 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |
 | `CONTRIBUTING.md` | 说明分支、提交、测试和PR协作规则 |

@@ -27,7 +27,7 @@
 
 ## M2：规划器基准平台
 
-- [ ] 冻结第一版`TrajectorySet`契约。
+- [x] 冻结第一版`TrajectorySet`契约。
 - [ ] 实现回归式Planner。
 - [ ] 实现Anchor Planner。
 - [ ] 接入Diffusion Planner。

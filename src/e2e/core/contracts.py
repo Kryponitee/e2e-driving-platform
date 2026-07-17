@@ -9,6 +9,8 @@ import numpy as np
 import numpy.typing as npt
 
 DRIVING_BATCH_VERSION = "1.0"
+TRAJECTORY_SET_VERSION = "1.0"
+TRAJECTORY_COORDINATE_FRAME = "current_ego_rear_axle"
 EGO_HISTORY_FEATURES = (
     "x_m",
     "y_m",
@@ -59,18 +61,32 @@ class SceneRepresentation:
 
 @dataclass
 class TrajectorySet:
-    """Canonical planner output.
+    """Canonical V1 output shared by all planners and safety selectors.
 
-    The final tensor convention will be ``[batch, candidates, time, state]``.
-    Coordinate frame, state dimensions, units, and sampling interval must be
-    recorded in ``docs/data_contract.md`` before the first planner integration.
+    Trajectories use the current ego rear-axle frame and the dense convention
+    ``[batch, candidates, future, (x_m, y_m, yaw_rad)]``. Scores are always
+    ordered so that larger values indicate better candidates.
     """
 
-    trajectories: Any
-    scores: Any
-    uncertainty: Any | None = None
-    valid_mask: Any | None = None
+    trajectories: npt.NDArray[np.float32]
+    scores: npt.NDArray[np.float32]
+    selected_index: npt.NDArray[np.int64]
+    timestamps: npt.NDArray[np.float32]
+    valid_mask: npt.NDArray[np.bool_]
+    metadata: list[dict[str, Any]] = field(default_factory=list)
     diagnostics: dict[str, Any] = field(default_factory=dict)
+
+    def selected_trajectories(self) -> npt.NDArray[np.float32]:
+        """Return the selected candidate for every batch item as ``[B, F, 3]``."""
+
+        batch_indices = np.arange(self.trajectories.shape[0])
+        return self.trajectories[batch_indices, self.selected_index]
+
+    def selected_valid_mask(self) -> npt.NDArray[np.bool_]:
+        """Return the validity mask of each selected candidate as ``[B, F]``."""
+
+        batch_indices = np.arange(self.valid_mask.shape[0])
+        return self.valid_mask[batch_indices, self.selected_index]
 
 
 @dataclass

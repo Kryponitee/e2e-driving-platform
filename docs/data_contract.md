@@ -74,10 +74,8 @@ collate 层组合为更大的 batch。
   - 坐标系；
   - 历史和未来采样间隔。
 
-## Planner score约定
-
-`TrajectorySet.scores` 的数值越大表示候选轨迹越优。它可以是 logit、未归一化能量的相反数或
-概率，但 Planner 必须在 `diagnostics` 中声明 score 类型；平台不默认它们之和为1。
+Planner 的统一输出形状、候选分数、选择下标和 mask 语义见
+[`trajectory_contract.md`](trajectory_contract.md)。
 
 ## 版本变更规则
 
