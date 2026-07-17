@@ -8,6 +8,7 @@
 tools/setup/sync_diffusiondrive.sh
 tools/setup/check_torch_environment.py
 tools/setup/check_torch_distributed.py
+tools/setup/check_storage.py
 tools/navsim/check_data.py
 tools/navsim/inspect_driving_batch.py
 tools/navsim/run_reference_encoders.py
@@ -25,3 +26,5 @@ tools/navsim/summarize_pdm_runs.py
 
 `navsim/run_reference_encoders.py`在一个真实NAVSIM场景上通过同一个`run_encoder`入口
 切换两种参考Encoder，并把无GT输入与特征形状摘要写到外部实验目录。
+
+`setup/check_storage.py`根据机器本地配置检查数据可读性、平台产物写权限和剩余磁盘空间。`--create`只创建平台受管目录，不修改数据集，也不删除任何权重。详见[`docs/storage_layout.md`](../docs/storage_layout.md)。

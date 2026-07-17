@@ -30,6 +30,7 @@
 | `docs/encoder_interface.md` | 定义无GT泄漏的Encoder输入、场景特征和调用门禁 |
 | `docs/trajectory_contract.md` | 定义所有Planner统一输出的`TrajectorySet V1`约定 |
 | `docs/planner_interface.md` | 定义无GT泄漏的Planner输入、调用和运行门禁 |
+| `docs/storage_layout.md` | 定义双服务器数据、实验产物、checkpoint、权限、备份和命名规范 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |
 | `CONTRIBUTING.md` | 说明分支、提交、测试和PR协作规则 |
@@ -49,6 +50,8 @@ configs/
 
 公共配置不得写死某位成员的目录。公共配置引用环境变量或逻辑名称，真实服务器路径写入
 `configs/local/*.yaml`。
+
+其中`configs/local/storage.yaml`由`configs/local/storage.example.yaml`复制而来，并由`tools/setup/check_storage.py`验收；该真实配置不进入Git。
 
 ## `src/e2e/`与`integrations/`的边界
 

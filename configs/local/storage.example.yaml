@@ -1,0 +1,28 @@
+schema_version: 1
+
+# Copy this file to configs/local/storage.yaml and replace the placeholder.
+# The copied file is ignored by Git. Never put passwords, tokens, or SSH keys here.
+paths:
+  dataset_root: /mnt/datasets
+  artifact_root: /mnt/datasets/<project-member>/e2e-platform
+
+storage:
+  managed_directories:
+    - experiments
+    - checkpoints
+    - cache
+    - pretrained
+  minimum_free_gib: 100
+
+checkpoint_retention:
+  keep_best: true
+  keep_last: true
+  keep_recent: 3
+  require_confirmation_for:
+    - best
+    - whole_run
+    - milestone
+
+backup:
+  critical_destination: another_server_or_lab_storage
+  record_checksum: true

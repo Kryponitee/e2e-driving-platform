@@ -10,3 +10,5 @@
 - GitHub task, experiment, bug, PR, and CI templates.
 - Framework-neutral `BaseEncoder V1`, observable-only `EncoderInput`, validated
   `SceneRepresentation`, and two deterministic reference encoders.
+- Dual-server external storage contract, safe directory checker, checkpoint retention policy,
+  and backup tiers.

@@ -1,0 +1,30 @@
+experiment: m0_storage_layout_dual_server
+status: passed
+owner: liuxiaobo
+code_commit: 930070b
+data_version: shared_dataset_root_inventory_20260718
+config: configs/local/storage.yaml
+seeds: []
+hardware:
+  - 10x_RTX_3090_24GB
+  - 8x_RTX_4090_24GB
+artifacts:
+  server_3090_report: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e003_storage_3090.json
+  server_4090_report: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e003_storage_4090.json
+metrics:
+  server_3090_free_gib: 2287.81
+  server_4090_free_gib: 1076.80
+  managed_directories_checked: 4
+  daily_rechecks_passed: 2
+latency: {}
+validation:
+  dataset_root: /mnt/datasets
+  artifact_root: /mnt/datasets/liuxiaobo/e2e-platform
+  server_3090_owner: user:user
+  server_4090_owner: ps:ps
+  permissions: "775"
+  probe_files_remaining: 0
+  destructive_actions: none
+known_failures:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; the command still passes.
+conclusion: Both servers passed create-mode and non-create storage checks.

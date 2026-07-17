@@ -10,7 +10,7 @@
 - [x] 定义初始公共数据契约。
 - [x] 建立测试、Issue、PR和CI模板。
 - [x] 确认Python、PyTorch和CUDA版本。
-- [ ] 建立数据与checkpoint外部存储规范。
+- [x] 建立数据与checkpoint外部存储规范。
 
 验收：新环境可以安装项目并运行 `pytest`。
 

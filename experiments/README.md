@@ -4,3 +4,4 @@
 
 每个正式实验应记录：代码commit、完整配置、数据版本、随机种子、硬件、指标、延迟、artifact地址和已知失败。
 
+服务器上的目录布局、`run_id`命名、checkpoint保留与备份分级见[`docs/storage_layout.md`](../docs/storage_layout.md)。

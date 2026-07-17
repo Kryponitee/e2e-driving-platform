@@ -16,4 +16,6 @@ dataset/ environment/ experiment/ machines/ local/
 - `machines/`保存不含密码和个人路径的机器配置示例。
 - `local/`保存真实服务器路径，除示例文件外不进入Git。
 
+存储路径模板见`local/storage.example.yaml`；复制为`local/storage.yaml`后填写机器真实路径。完整外部存储规范见`docs/storage_layout.md`。
+
 公共配置不得包含密码、token或SSH私钥。
