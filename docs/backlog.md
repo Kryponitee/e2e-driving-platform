@@ -32,9 +32,22 @@
 | E2E-200 | DONE | 冻结`TrajectorySet V1`契约 | 数据类、验证器、文档和真实预测验收通过 |
 | E2E-201 | DONE | 定义BaseEncoder接口 | 两种参考encoder通过契约测试并在真实NAVSIM图像上验收 |
 | E2E-202 | DONE | 定义BasePlanner接口 | Planner输出统一`TrajectorySet` |
-| E2E-203 | TODO | 实现回归式Planner | 可训练、保存、加载和评测 |
+| E2E-203 | DOING | 实现回归式Planner | 可训练、保存、加载和评测 |
 | E2E-204 | TODO | 实现Anchor Planner | 与回归Planner使用同一运行入口 |
 | E2E-205 | TODO | 接入Diffusion Planner | 不修改数据与评测模块即可切换 |
+
+### E2E-203子任务
+
+| ID | 状态 | 任务 | 验收条件 |
+|---|---|---|---|
+| E2E-203A | DONE | 最小可训练RegressionPlanner | 双服务器CPU/CUDA梯度与`TrajectorySet`验收通过 |
+| E2E-203B | TODO | 轨迹损失与mask | 对位置、航向和无效GT点计算稳定损失 |
+| E2E-203C | TODO | 训练与验证循环 | 记录epoch、step、loss、学习率和验证指标 |
+| E2E-203D | TODO | checkpoint管理 | 保存/加载`best`、`last`和最近3个epoch |
+| E2E-203E | TODO | tiny overfit | 少量样本loss明显下降且可重复 |
+| E2E-203F | TODO | 真实NAVSIM单卡训练 | 单GPU完成训练、验证和预测产物输出 |
+| E2E-203G | TODO | 双卡DDP冒烟 | 两进程通信、梯度同步和checkpoint通过 |
+| E2E-203H | TODO | 统一评测与可视化 | 输出ADE/FDE、航向误差、延迟和轨迹图片 |
 
 ## 管理规则
 

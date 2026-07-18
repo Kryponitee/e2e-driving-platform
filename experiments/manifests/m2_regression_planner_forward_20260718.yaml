@@ -1,0 +1,35 @@
+experiment: m2_regression_planner_forward_contract
+status: passed
+owner: liuxiaobo
+code_commit: 47f72be
+data_version: synthetic_contract_fixture_v1
+config: null
+seeds: []
+hardware:
+  - server: 10x_RTX_3090_24GB
+    selected_gpu: 9
+  - server: 8x_RTX_4090_24GB
+    selected_gpu: 1
+artifacts:
+  root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e203a_regression_planner_47f72be
+  server_3090_cpu_tests: server_3090_cpu_tests.xml
+  server_3090_cuda_tests: server_3090_gpu9_tests.xml
+  server_4090_cpu_tests: server_4090_cpu_tests.xml
+  server_4090_cuda_tests: server_4090_gpu1_tests.xml
+metrics:
+  server_3090_full_tests_passed: 46
+  server_3090_cuda_tests_passed: 5
+  server_4090_full_tests_passed: 46
+  server_4090_cuda_tests_passed: 5
+  torch_version: 2.5.1+cu121
+latency: {}
+validation:
+  output_shape: "[B, F, 3]"
+  inference_contract: TrajectorySet_V1
+  planner_parameter_gradients: finite
+  scene_token_gradients: finite
+  variable_horizon: passed
+  ruff: passed
+known_failures:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; tests still pass.
+conclusion: E2E-203A passed CPU and selected-CUDA-device validation on both servers.

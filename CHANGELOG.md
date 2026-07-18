@@ -12,3 +12,5 @@
   `SceneRepresentation`, and two deterministic reference encoders.
 - Dual-server external storage contract, safe directory checker, checkpoint retention policy,
   and backup tiers.
+- Time-conditioned trainable `RegressionPlanner` with a differentiable Torch forward path and
+  a `TrajectorySet V1` inference adapter.

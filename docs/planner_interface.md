@@ -78,3 +78,31 @@ conda run -n diffusiondrive python tools/navsim/run_constant_velocity.py \
 ```
 
 输出包括预测 NPY、`TrajectorySet` 摘要 JSON、场景 PNG 和可视化数值 JSON。
+
+## RegressionPlanner训练与推理边界
+
+`RegressionPlanner`采用时间条件MLP，是平台第一个包含可训练参数的Planner。它当前要求
+Encoder提供`scene.tokens [B, N, D]`和对应`valid_mask [B, N]`：
+
+```text
+有效token平均池化 + 最新ego状态 + 未来时间戳
+                    ↓ shared MLP
+           Torch轨迹 [B, F, 3]
+```
+
+- 训练入口`forward()`返回Torch Tensor，保留对Planner参数和上游token的梯度；
+- 推理入口`predict()`在`torch.inference_mode()`下转换为单候选`TrajectorySet`；
+- PlannerInput仍不包含GT，监督标签只允许由后续训练/损失层持有；
+- 时间戳作为输入，因此同一个模型可以响应不同的请求帧数`F`；
+- 当前只建立前向和推理契约，loss、优化器、checkpoint和真实训练属于E2E-203后续子任务。
+
+这条双入口边界避免为了满足NumPy评测契约而在训练阶段提前`detach()`，同时不改变
+`BasePlanner V1`对评测和部署的统一调用方式。
+
+Torch专项测试默认使用CPU；服务器验收可在先选定空闲GPU后运行：
+
+```bash
+CUDA_VISIBLE_DEVICES=<物理卡号> E2E_TORCH_DEVICE=cuda \
+  conda run -n e2e-platform python -m pytest \
+  tests/torch/test_regression_planner.py
+```
