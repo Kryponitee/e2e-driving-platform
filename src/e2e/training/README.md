@@ -1,4 +1,9 @@
 # Training
 
-公共训练循环、优化器、checkpoint和回调。具体算法逻辑留在模型模块中。
+公共训练损失、训练循环、优化器、checkpoint和回调。具体算法结构留在模型模块中。
 
+当前提供`trajectory_regression_loss`：接收Torch预测轨迹`[B, F, 3]`、同形状GT和
+`[B, F]`布尔mask，返回总损失、位置损失、周期安全的航向损失和有效pose数量。GT只进入
+训练层，不进入`PlannerInput`或Planner推理接口。
+
+完整数学与边界说明见[`docs/trajectory_loss.md`](../../../docs/trajectory_loss.md)。

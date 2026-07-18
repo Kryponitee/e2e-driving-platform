@@ -30,6 +30,7 @@
 | `docs/encoder_interface.md` | 定义无GT泄漏的Encoder输入、场景特征和调用门禁 |
 | `docs/trajectory_contract.md` | 定义所有Planner统一输出的`TrajectorySet V1`约定 |
 | `docs/planner_interface.md` | 定义无GT泄漏的Planner输入、调用和运行门禁 |
+| `docs/trajectory_loss.md` | 定义Regression Planner位置、周期航向和mask损失 |
 | `docs/storage_layout.md` | 定义双服务器数据、实验产物、checkpoint、权限、备份和命名规范 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |

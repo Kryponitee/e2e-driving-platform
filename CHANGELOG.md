@@ -14,3 +14,5 @@
   and backup tiers.
 - Time-conditioned trainable `RegressionPlanner` with a differentiable Torch forward path and
   a `TrajectorySet V1` inference adapter.
+- Mask-aware trajectory regression loss with Smooth L1 position supervision, periodic heading
+  error, and finite-gradient validation on both server CPU environments.

@@ -1,0 +1,33 @@
+experiment: m2_trajectory_regression_loss_contract
+status: passed
+owner: liuxiaobo
+code_commit: 8bac22b
+data_version: synthetic_tensor_fixture_v1
+config: null
+seeds: []
+hardware:
+  - server: 10x_RTX_3090_24GB
+    device: cpu
+  - server: 8x_RTX_4090_24GB
+    device: cpu
+artifacts:
+  root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e203b_trajectory_loss_8bac22b
+  server_3090_cpu_tests: server_3090_cpu_tests.xml
+  server_4090_cpu_tests: server_4090_cpu_tests.xml
+metrics:
+  server_3090_loss_tests_passed: 6
+  server_3090_full_tests_passed: 52
+  server_4090_loss_tests_passed: 6
+  server_4090_full_tests_passed: 52
+validation:
+  prediction_shape: "[B, F, 3]"
+  target_shape: "[B, F, 3]"
+  mask_shape: "[B, F]"
+  position_loss: smooth_l1
+  heading_error: wrapped_to_minus_pi_plus_pi
+  masked_non_finite_padding: ignored
+  prediction_gradients: finite
+  ruff: passed
+known_failures:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; tests still pass.
+conclusion: E2E-203B passed masked position, periodic heading, and gradient validation on both server CPU environments without a dataset or GPU.
