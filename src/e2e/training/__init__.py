@@ -7,6 +7,7 @@ from .checkpoint import (
     LoadedCheckpoint,
     load_checkpoint,
 )
+from .tiny_overfit import TinyOverfitResult, build_tiny_overfit_batch, run_tiny_overfit
 from .training_loop import (
     EpochLog,
     StepLog,
@@ -27,12 +28,15 @@ __all__ = [
     "LoadedCheckpoint",
     "StepLog",
     "TrainingHistory",
+    "TinyOverfitResult",
     "TrajectoryLossResult",
     "TrajectoryTrainingBatch",
     "build_trajectory_training_batch",
+    "build_tiny_overfit_batch",
     "fit_trajectory_planner",
     "load_checkpoint",
     "run_training_epoch",
+    "run_tiny_overfit",
     "run_validation_epoch",
     "trajectory_regression_loss",
 ]

@@ -15,3 +15,7 @@ epoch、step、loss、学习率和有效pose数量的`TrainingHistory`。完整�
 `CheckpointManager`在外部运行目录中原子保存`best.pt`、`last.pt`和最近3个普通epoch，
 `load_checkpoint`恢复Planner、optimizer、epoch和global step。说明见
 [`docs/checkpointing.md`](../../../docs/checkpointing.md)。
+
+`run_tiny_overfit`与`tools/training/run_tiny_overfit.py`用8个固定合成样本验收loss下降、
+checkpoint和重载一致性。它是训练系统冒烟测试，不是NAVSIM模型。运行说明见
+[`docs/runbooks/tiny_overfit.md`](../../../docs/runbooks/tiny_overfit.md)。

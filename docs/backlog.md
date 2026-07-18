@@ -44,7 +44,7 @@
 | E2E-203B | DONE | 轨迹损失与mask | 对位置、航向和无效GT点计算稳定损失 |
 | E2E-203C | DONE | 训练与验证循环 | 记录epoch、step、loss、学习率和验证指标 |
 | E2E-203D | DONE | checkpoint管理 | 保存/加载`best`、`last`和最近3个epoch |
-| E2E-203E | TODO | tiny overfit | 少量样本loss明显下降且可重复 |
+| E2E-203E | DONE | tiny overfit | 少量样本loss明显下降且可重复 |
 | E2E-203F | TODO | 真实NAVSIM单卡训练 | 单GPU完成训练、验证和预测产物输出 |
 | E2E-203G | TODO | 双卡DDP冒烟 | 两进程通信、梯度同步和checkpoint通过 |
 | E2E-203H | TODO | 统一评测与可视化 | 输出ADE/FDE、航向误差、延迟和轨迹图片 |

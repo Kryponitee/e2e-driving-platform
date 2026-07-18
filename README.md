@@ -8,7 +8,7 @@
 - NAVSIM mini数据检查、DiffusionDrive官方推理与PDM评测已经跑通。
 - 固定seed的10场景重复评测已实现完全一致。
 - `M1：NAVSIM基线`已经完成；`M2`已建立`BaseEncoder V1`、`BasePlanner V1`与
-  `TrajectorySet V1`接口。
+  `TrajectorySet V1`接口，以及RegressionPlanner训练、checkpoint和CPU tiny-overfit链路。
 - 新成员入口见 [`docs/getting_started.md`](docs/getting_started.md)。
 - 当前执行计划见 [`docs/roadmap.md`](docs/roadmap.md)。
 - 可执行任务见 [`docs/backlog.md`](docs/backlog.md)。
@@ -104,6 +104,21 @@ python -m pytest
 checkpoint，也不会运行 DiffusionDrive 或占用 GPU。NAVSIM 数据检查、真实
 `DrivingBatch` 检查、DiffusionDrive 评测和轨迹可视化命令见
 [`docs/getting_started.md`](docs/getting_started.md)。
+
+### 4. 在服务器CPU验收训练链
+
+安装PyTorch的`e2e-platform`环境可以运行8样本tiny-overfit，验证loss下降、checkpoint和重载：
+
+```bash
+PYTHONPATH=src CONDA_SOLVER=classic conda run -n e2e-platform \
+  python tools/training/run_tiny_overfit.py \
+  --checkpoint-dir /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/manual_tiny_s7 \
+  --output /mnt/datasets/liuxiaobo/e2e-platform/experiments/manual_tiny_s7/report.json \
+  --device cpu
+```
+
+完整说明见[`docs/runbooks/tiny_overfit.md`](docs/runbooks/tiny_overfit.md)。该命令不读取NAVSIM，
+生成的合成权重也不能用于论文、评测或实车。
 
 ## 目录导航
 

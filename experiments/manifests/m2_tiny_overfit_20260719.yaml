@@ -1,0 +1,54 @@
+experiment: m2_regression_planner_tiny_overfit
+status: passed
+owner: liuxiaobo
+code_commit: c873d16
+data_version: synthetic_tiny_overfit_v1
+config:
+  seed: 7
+  samples: 8
+  future_frames: 4
+  epochs: 120
+  optimizer: Adam
+  learning_rate: 0.02
+  hidden_dim: 32
+  device: cpu
+  loss_ratio_threshold: 0.05
+hardware:
+  - server: 10x_RTX_3090_24GB
+    device: cpu
+  - server: 8x_RTX_4090_24GB
+    device: cpu
+artifacts:
+  experiment_root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e203e_tiny_overfit_c873d16
+  server_3090_report: server_3090_report.json
+  server_3090_tests: server_3090_cpu_tests.xml
+  server_4090_report: server_4090_report.json
+  server_4090_tests: server_4090_cpu_tests.xml
+  server_3090_checkpoint: /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/e2e203e_c873d16_3090_s7
+  server_4090_checkpoint: /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/e2e203e_c873d16_4090_s7
+metrics:
+  initial_validation_loss: 0.4892372488975525
+  final_validation_loss: 0.00023623552988283336
+  best_validation_loss: 0.00023623552988283336
+  loss_ratio: 0.0004828649707583931
+  reload_max_abs_error: 0.0
+  recent_epoch_files: [epoch-0118.pt, epoch-0119.pt, epoch-0120.pt]
+  checkpoint_size_per_server_kib: 152
+  server_3090_tiny_overfit_tests_passed: 3
+  server_3090_full_tests_passed: 67
+  server_4090_tiny_overfit_tests_passed: 3
+  server_4090_full_tests_passed: 67
+validation:
+  loss_ratio_gate: passed
+  checkpoint_reload_prediction_gate: passed
+  recent_epoch_retention: passed
+  fixed_seed_repeatability_within_machine: exact
+  fixed_seed_repeatability_across_servers: exact
+  no_ground_truth_in_planner_input: passed
+  navsim_used: false
+  gpu_used: false
+  ruff: passed
+warnings:
+  - These synthetic checkpoints validate platform mechanics only and must not be used for NAVSIM, papers, or vehicles.
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; tests still pass.
+conclusion: E2E-203E passed deterministic eight-sample CPU overfit, loss reduction, checkpoint retention, and exact reload on both servers without NAVSIM or GPU use.

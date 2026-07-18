@@ -11,6 +11,7 @@
 | 检查服务器数据 | 运行 `tools/navsim/check_data.py` |
 | 复现DiffusionDrive评测 | 按 `docs/runbooks/navsim_diffusiondrive_smoke.md` 设置环境变量 |
 | 查看场景、GT和预测轨迹 | 按 `docs/runbooks/navsim_scene_visualization.md` 生成 PNG 和 JSON |
+| 验证平台训练链 | 在服务器CPU运行 `tools/training/run_tiny_overfit.py` |
 | 增加新模型 | 先遵守 `DrivingBatch`，再实现 Encoder/Planner 接口 |
 
 ## 1. 获取仓库
@@ -102,7 +103,12 @@ conda run -n e2e-platform python -m pytest
 搭建环境，按照`docs/environment_baseline.md`并使用`CONDA_SOLVER=classic`创建。数据路径由
 机器本地的`configs/local/*.yaml`提供；不要在其他成员的论文目录中执行平台同步脚本。
 
-## 5. 检查 NAVSIM 数据
+## 5. 先验收平台训练链
+
+在接触数据集前，建议先按`docs/runbooks/tiny_overfit.md`运行8样本CPU训练验收。它不需要
+NAVSIM或GPU，可以确认Planner、loss、optimizer和checkpoint正常工作。
+
+## 6. 检查 NAVSIM 数据
 
 设置本机或服务器实际路径：
 
@@ -126,7 +132,7 @@ python tools/navsim/check_data.py \
 
 这一步只检查文件数量、目录结构和资产是否存在，不会运行模型。
 
-## 6. 检查一个真实 DrivingBatch
+## 7. 检查一个真实 DrivingBatch
 
 固定的 NAVSIM/DiffusionDrive checkout 准备好后：
 
@@ -140,7 +146,7 @@ python tools/navsim/inspect_driving_batch.py \
 
 输出只包含形状、dtype、token 和坐标约定，不会把图像或点云写入 Git。
 
-## 7. 复现官方基线
+## 8. 复现官方基线
 
 完整环境变量和命令见：
 
@@ -150,7 +156,7 @@ python tools/navsim/inspect_driving_batch.py \
 建议新成员先运行一个场景，确认成功后再扩大场景数。当前固定 seed 的 10 场景重复评测已经
 验证为场景级指标完全一致。
 
-## 8. 开始一个开发任务
+## 9. 开始一个开发任务
 
 ```bash
 git switch main
@@ -180,10 +186,11 @@ git push -u origin feature/short-task-name
 - 固定版本 DiffusionDrive 官方推理和 PDM 评测；
 - 固定随机种子、重复运行比较、耗时和显存记录；
 - DrivingBatch V1 数据契约和 NAVSIM 单场景适配。
+- RegressionPlanner合成训练、验证、checkpoint、恢复和tiny-overfit入口。
 
 尚未具备：
 
-- 平台自有训练入口；
+- 平台自有NAVSIM真实训练入口；
 - 可切换的 Regression/Anchor/Diffusion/Flow Planner；
 - 闭环 CARLA/Bench2Drive；
 - 实车运行时。
