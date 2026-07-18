@@ -16,3 +16,5 @@
   a `TrajectorySet V1` inference adapter.
 - Mask-aware trajectory regression loss with Smooth L1 position supervision, periodic heading
   error, and finite-gradient validation on both server CPU environments.
+- Reusable trajectory Planner train/validation loops with safe label separation and structured
+  epoch, step, loss, learning-rate, and valid-pose logging.

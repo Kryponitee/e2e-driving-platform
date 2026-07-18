@@ -1,0 +1,37 @@
+experiment: m2_trajectory_planner_training_loop
+status: passed
+owner: liuxiaobo
+code_commit: d97dc25
+data_version: synthetic_tensor_fixture_v1
+config:
+  optimizer: SGD_and_Adam_test_fixtures
+  epochs: [1, 2, 3]
+  checkpointing: disabled
+  navsim: not_used
+hardware:
+  - server: 10x_RTX_3090_24GB
+    device: cpu
+  - server: 8x_RTX_4090_24GB
+    device: cpu
+artifacts:
+  root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e203c_training_loop_d97dc25
+  server_3090_cpu_tests: server_3090_cpu_tests.xml
+  server_4090_cpu_tests: server_4090_cpu_tests.xml
+metrics:
+  server_3090_training_loop_tests_passed: 5
+  server_3090_full_tests_passed: 57
+  server_4090_training_loop_tests_passed: 5
+  server_4090_full_tests_passed: 57
+validation:
+  observable_input_and_label_separation: passed
+  planner_parameter_update: passed
+  validation_parameter_immutability: passed
+  planner_mode_restoration: passed
+  per_epoch_batch_factory: passed
+  step_and_epoch_logging: passed
+  learning_rate_logging: passed
+  masked_non_finite_padding: passed
+  ruff: passed
+known_failures:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; tests still pass.
+conclusion: E2E-203C passed reusable train/validation loop and structured logging validation on both server CPU environments without NAVSIM, GPU use, or checkpoints.

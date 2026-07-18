@@ -7,3 +7,7 @@
 训练层，不进入`PlannerInput`或Planner推理接口。
 
 完整数学与边界说明见[`docs/trajectory_loss.md`](../../../docs/trajectory_loss.md)。
+
+`fit_trajectory_planner`把Planner、轨迹损失和optimizer组成多epoch训练/验证循环，返回包含
+epoch、step、loss、学习率和有效pose数量的`TrainingHistory`。完整说明见
+[`docs/training_loop.md`](../../../docs/training_loop.md)。
