@@ -11,9 +11,11 @@ from e2e.core import (  # noqa: E402
 )
 from e2e.models.planners import RegressionPlanner  # noqa: E402
 from e2e.training import (  # noqa: E402
+    CheckpointManager,
     TrajectoryTrainingBatch,
     build_trajectory_training_batch,
     fit_trajectory_planner,
+    load_checkpoint,
     run_validation_epoch,
 )
 
@@ -168,3 +170,38 @@ def test_fit_rejects_empty_training_split() -> None:
             [_training_batch()],
             epochs=1,
         )
+
+
+def test_fit_can_resume_epoch_and_global_step_from_checkpoint(tmp_path) -> None:
+    planner = RegressionPlanner(scene_feature_dim=4, hidden_dim=8)
+    optimizer = torch.optim.Adam(planner.parameters(), lr=1e-3)
+    manager = CheckpointManager(tmp_path, keep_recent=3)
+
+    first_history = fit_trajectory_planner(
+        planner,
+        optimizer,
+        [_training_batch()],
+        [_training_batch()],
+        epochs=2,
+        checkpoint_manager=manager,
+    )
+    restored_planner = RegressionPlanner(scene_feature_dim=4, hidden_dim=8)
+    restored_optimizer = torch.optim.Adam(restored_planner.parameters(), lr=1e-3)
+    restored = load_checkpoint(tmp_path, restored_planner, restored_optimizer)
+    resumed_history = fit_trajectory_planner(
+        restored_planner,
+        restored_optimizer,
+        [_training_batch()],
+        [_training_batch()],
+        epochs=1,
+        start_epoch=restored.epoch,
+        global_step=restored.global_step,
+        checkpoint_manager=manager,
+    )
+
+    assert first_history.final_epoch == 2
+    assert first_history.global_step == 2
+    assert restored.epoch == 2
+    assert resumed_history.final_epoch == 3
+    assert resumed_history.global_step == 3
+    assert load_checkpoint(tmp_path, restored_planner).epoch == 3

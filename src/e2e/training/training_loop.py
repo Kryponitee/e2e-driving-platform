@@ -66,6 +66,8 @@ class TrainingHistory:
 
     step_logs: tuple[StepLog, ...]
     epoch_logs: tuple[EpochLog, ...]
+    final_epoch: int
+    global_step: int
 
 
 LossFunction = Callable[[Any, Any, Any], TrajectoryLossResult]
@@ -256,6 +258,9 @@ def fit_trajectory_planner(
     validation_batches: BatchSource,
     *,
     epochs: int,
+    start_epoch: int = 0,
+    global_step: int = 0,
+    checkpoint_manager: Any | None = None,
     loss_function: LossFunction = trajectory_regression_loss,
 ) -> TrainingHistory:
     """Run train then validation for each epoch and return all scalar logs.
@@ -266,10 +271,15 @@ def fit_trajectory_planner(
 
     if epochs <= 0:
         raise ValueError("epochs must be positive")
+    if start_epoch < 0:
+        raise ValueError("start_epoch must be non-negative")
+    if global_step < 0:
+        raise ValueError("global_step must be non-negative")
 
     all_step_logs: list[StepLog] = []
     all_epoch_logs: list[EpochLog] = []
-    for epoch in range(1, epochs + 1):
+    final_epoch = start_epoch
+    for epoch in range(start_epoch + 1, start_epoch + epochs + 1):
         train_steps, train_epoch = run_training_epoch(
             planner,
             _open_batch_source(train_batches),
@@ -286,8 +296,24 @@ def fit_trajectory_planner(
         all_step_logs.extend(train_steps)
         all_step_logs.extend(validation_steps)
         all_epoch_logs.extend((train_epoch, validation_epoch))
+        global_step += train_epoch.steps
+        final_epoch = epoch
+        if checkpoint_manager is not None:
+            checkpoint_manager.save(
+                planner,
+                optimizer,
+                epoch=epoch,
+                global_step=global_step,
+                validation_metric=validation_epoch.total_loss,
+                metadata={
+                    "train_total_loss": train_epoch.total_loss,
+                    "validation_total_loss": validation_epoch.total_loss,
+                },
+            )
 
     return TrainingHistory(
         step_logs=tuple(all_step_logs),
         epoch_logs=tuple(all_epoch_logs),
+        final_epoch=final_epoch,
+        global_step=global_step,
     )

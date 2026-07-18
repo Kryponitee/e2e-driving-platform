@@ -1,0 +1,41 @@
+experiment: m2_planner_checkpoint_management
+status: passed
+owner: liuxiaobo
+code_commit: ed28b8e
+data_version: synthetic_state_fixture_v1
+config:
+  schema_version: 1
+  mode: min
+  keep_best: true
+  keep_last: true
+  keep_recent: 3
+  navsim: not_used
+hardware:
+  - server: 10x_RTX_3090_24GB
+    device: cpu
+  - server: 8x_RTX_4090_24GB
+    device: cpu
+artifacts:
+  root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e203d_checkpoints_ed28b8e
+  server_3090_cpu_tests: server_3090_cpu_tests.xml
+  server_4090_cpu_tests: server_4090_cpu_tests.xml
+metrics:
+  server_3090_checkpoint_and_training_tests_passed: 12
+  server_3090_full_tests_passed: 64
+  server_4090_checkpoint_and_training_tests_passed: 12
+  server_4090_full_tests_passed: 64
+validation:
+  atomic_save: passed
+  planner_round_trip: passed
+  optimizer_round_trip: passed
+  epoch_and_global_step_resume: passed
+  best_and_last_aliases: passed
+  recent_epoch_retention: passed
+  protected_file_preservation: passed
+  unmanaged_directory_refusal: passed
+  schema_validation: passed
+  weights_only_load: passed
+  ruff: passed
+known_failures:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; tests still pass.
+conclusion: E2E-203D passed safe atomic checkpoint save, best/last retention, three-epoch rotation, and resumed training validation on both server CPU environments without NAVSIM or GPU use.

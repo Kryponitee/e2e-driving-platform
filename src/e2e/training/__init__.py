@@ -1,5 +1,12 @@
 """Framework-aware training utilities kept outside inference contracts."""
 
+from .checkpoint import (
+    CHECKPOINT_SCHEMA_VERSION,
+    CheckpointManager,
+    CheckpointSaveResult,
+    LoadedCheckpoint,
+    load_checkpoint,
+)
 from .training_loop import (
     EpochLog,
     StepLog,
@@ -13,13 +20,18 @@ from .training_loop import (
 from .trajectory_loss import TrajectoryLossResult, trajectory_regression_loss
 
 __all__ = [
+    "CHECKPOINT_SCHEMA_VERSION",
+    "CheckpointManager",
+    "CheckpointSaveResult",
     "EpochLog",
+    "LoadedCheckpoint",
     "StepLog",
     "TrainingHistory",
     "TrajectoryLossResult",
     "TrajectoryTrainingBatch",
     "build_trajectory_training_batch",
     "fit_trajectory_planner",
+    "load_checkpoint",
     "run_training_epoch",
     "run_validation_epoch",
     "trajectory_regression_loss",

@@ -76,7 +76,8 @@ checkpoints/regression-planner/<run_id>/
 - 保留最近3个周期权重；
 - 普通周期权重可以由后续训练系统自动轮换；
 - 删除`best.pt`、整次运行或论文/实车里程碑必须人工确认；
-- E2E-003只定义并校验策略，不执行删除。实际轮换由E2E-203训练与checkpoint模块实现。
+- E2E-003只定义并校验策略；E2E-203D的`CheckpointManager`执行普通epoch权重轮换，并明确
+  禁止自动删除`best.pt`、整次运行或其他受保护文件。
 
 ## 5. 备份分级
 

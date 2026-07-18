@@ -11,3 +11,7 @@
 `fit_trajectory_planner`把Planner、轨迹损失和optimizer组成多epoch训练/验证循环，返回包含
 epoch、step、loss、学习率和有效pose数量的`TrainingHistory`。完整说明见
 [`docs/training_loop.md`](../../../docs/training_loop.md)。
+
+`CheckpointManager`在外部运行目录中原子保存`best.pt`、`last.pt`和最近3个普通epoch，
+`load_checkpoint`恢复Planner、optimizer、epoch和global step。说明见
+[`docs/checkpointing.md`](../../../docs/checkpointing.md)。

@@ -18,3 +18,5 @@
   error, and finite-gradient validation on both server CPU environments.
 - Reusable trajectory Planner train/validation loops with safe label separation and structured
   epoch, step, loss, learning-rate, and valid-pose logging.
+- Atomic Planner and optimizer checkpoints with validated resume state, protected `best` and
+  `last` aliases, managed-directory safety, and recent-epoch retention.
