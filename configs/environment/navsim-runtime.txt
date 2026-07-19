@@ -1,7 +1,9 @@
 # Common NAVSIM v1 data, map, visualization, training, and evaluation runtime.
 # Synchronized from DiffusionDrive commit 9b52ed0ec06b073d82d6f392ab084c7b301c8681.
-# torch, torchvision, and setuptools are intentionally omitted: the platform
-# pins them separately for the 10x3090 and 8x4090 server baseline.
+# torch and torchvision are intentionally omitted: the platform pins them
+# separately for the 10x3090 and 8x4090 server baseline. Setuptools is managed
+# by Conda because the upstream 65.5.1 build is no longer available from every
+# supported defaults channel snapshot.
 
 nuplan-devkit @ git+https://github.com/motional/nuplan-devkit/@nuplan-devkit-v1.2
 scikit-learn==1.2.2

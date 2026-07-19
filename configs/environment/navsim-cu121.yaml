@@ -6,7 +6,7 @@ channels:
 dependencies:
   - python=3.10
   - pip=23.3.1
-  - setuptools=65.5.1
+  - setuptools
   - wheel
 
 # bootstrap_navsim.sh installs, in order:
