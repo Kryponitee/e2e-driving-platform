@@ -16,7 +16,7 @@
 
 ## 1. 获取仓库
 
-仓库当前为私有仓库，新成员需要先获得 GitHub 访问权限。
+仓库为公开仓库，通过HTTPS克隆不需要GitHub账号、Token或SSH密钥。
 
 ```bash
 git clone https://github.com/Kryponitee/e2e-driving-platform.git
@@ -88,19 +88,21 @@ git status --short --branch
 - `pull --ff-only`：只接受安全的快进更新，不自动制造合并提交；
 - `status`：确认目录没有未提交修改。
 
-两台服务器的正式环境名为`e2e-platform`。已经验证的Conda版本分别为24.1.2（10×3090）
-和24.11.3（8×4090），因此平台要求Conda 24.x，不固定小版本；真正冻结的运行时是
-Python 3.10、PyTorch 2.5.1和CUDA 12.1。检查环境：
+两台服务器的正式环境名为`e2e-platform`。只需在仓库根目录执行：
 
 ```bash
-conda --version
-conda env list
-conda run -n e2e-platform python --version
-conda run -n e2e-platform python -m pytest
+bash tools/setup/bootstrap.sh
 ```
 
-不要在现有服务器上重新执行`conda env create`或修改共享环境。如果是在全新的独立服务器上
-搭建环境，按照`docs/environment_baseline.md`并使用`CONDA_SOLVER=classic`创建。数据路径由
+该入口会实时报告“检查Conda、复用或创建环境、检查PyTorch/CUDA/GPU、运行测试”四个阶段。
+已有环境只读复用，不会执行`pip install`或覆盖；缺少环境时会询问是否创建。已经验证的Conda
+版本分别为24.1.2（10×3090）
+和24.11.3（8×4090），因此平台要求Conda 24.x，不固定小版本；真正冻结的运行时是
+Python 3.10、PyTorch 2.5.1和CUDA 12.1。
+
+不要在现有服务器上手工执行`conda env create`或修改共享环境。如果是在全新的独立服务器上，
+bootstrap会先询问再创建；无人值守时必须明确传入`--yes`。手工等价步骤见
+`docs/environment_baseline.md`。数据路径由
 机器本地的`configs/local/*.yaml`提供；不要在其他成员的论文目录中执行平台同步脚本。
 
 ## 5. 先验收平台训练链

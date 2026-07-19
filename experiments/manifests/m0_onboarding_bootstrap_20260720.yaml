@@ -1,0 +1,51 @@
+experiment: m0_onboarding_bootstrap
+status: passed
+owner: liuxiaobo
+code_commit: ba91890
+entrypoint: bash tools/setup/bootstrap.sh
+environment:
+  name: e2e-platform
+  expected_python: "3.10"
+  expected_torch: "2.5.1"
+  expected_cuda: "12.1"
+  existing_environment_action: read_only_reuse
+  package_changes: none
+hardware:
+  - server: 10x_RTX_3090_24GB
+    detected_profile: 10x-rtx-3090
+    conda: 24.1.2
+    python: 3.10.20
+  - server: 8x_RTX_4090_24GB
+    detected_profile: 8x-rtx-4090
+    conda: 24.11.3
+    python: 3.10.14
+artifacts:
+  experiment_root: /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e006_bootstrap_ba91890
+  server_3090_bootstrap_log: server_3090_bootstrap.log
+  server_3090_tiny_report: server_3090_tiny.json
+  server_3090_tiny_progress_log: server_3090_tiny_progress.log
+  server_4090_bootstrap_log: server_4090_bootstrap.log
+  server_4090_tiny_report: server_4090_tiny.json
+  server_4090_tiny_progress_log: server_4090_tiny_progress.log
+  server_3090_checkpoint: /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/e2e006_ba91890_3090_s7
+  server_4090_checkpoint: /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/e2e006_ba91890_4090_s7
+metrics:
+  server_3090_tests_passed: 71
+  server_4090_tests_passed: 71
+  initial_validation_loss: 0.4892372488975525
+  final_validation_loss: 0.00023623552988283336
+  loss_ratio: 0.0004828649707583931
+  reload_max_abs_error: 0.0
+  progress_epochs: [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]
+validation:
+  existing_environment_not_modified: passed
+  automatic_hardware_detection: passed
+  live_conda_and_pytest_output: passed
+  live_tiny_overfit_progress: passed
+  bootstrap_exit_status: passed
+  tiny_overfit_status: passed
+  gpu_math_used: false
+  navsim_used: false
+warnings:
+  - The 8x4090 base Conda prints the known libmamba QueryFormat warning; bootstrap surfaces it and continues because the classic solver path and all checks pass.
+conclusion: E2E-006 provides one visible Linux server entry that safely reuses an existing environment, can confirm creation of a missing environment, auto-detects supported hardware, and completes repository plus tiny-overfit acceptance on both servers.

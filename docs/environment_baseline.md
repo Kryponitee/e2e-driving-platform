@@ -71,7 +71,17 @@ Conda只负责创建和隔离环境，因此冻结24.x主版本而不要求两�
 
 ## 创建独立环境
 
-在平台仓库根目录运行：
+推荐在平台仓库根目录运行：
+
+```bash
+bash tools/setup/bootstrap.sh
+```
+
+如果`e2e-platform`已经存在，脚本只检查、不修改；如果不存在，交互终端会先询问是否创建。
+无人值守的新机器需要明确运行`bash tools/setup/bootstrap.sh --yes`。脚本实时转发Conda、pip、
+环境检查和pytest输出，不会再出现长时间无提示。
+
+以下是仅用于排障的手工等价命令：
 
 ```bash
 CONDA_SOLVER=classic conda env create \
@@ -86,20 +96,19 @@ conda run -n e2e-platform python -m pip install -e ".[dev]"
 
 ## 验收命令
 
-先确认目标GPU空闲，再执行单机检查。3090机器：
+默认使用自动识别模式，不需要新手填写GPU数量或型号，也不执行GPU矩阵计算：
 
 ```bash
-conda run -n e2e-platform python tools/setup/check_torch_environment.py \
-  --expected-gpus 10 \
-  --expected-gpu-name "RTX 3090"
+conda run --no-capture-output -n e2e-platform \
+  python tools/setup/check_torch_environment.py --skip-gpu-math
 ```
 
-4090机器：
+需要严格验收指定机器时，仍可显式提供期望值，例如10×3090：
 
 ```bash
-conda run -n e2e-platform python tools/setup/check_torch_environment.py \
-  --expected-gpus 8 \
-  --expected-gpu-name "RTX 4090"
+conda run --no-capture-output -n e2e-platform \
+  python tools/setup/check_torch_environment.py \
+  --expected-gpus 10 --expected-gpu-name "RTX 3090" --skip-gpu-math
 ```
 
 双卡NCCL测试只占用明确选中的两张空闲GPU：

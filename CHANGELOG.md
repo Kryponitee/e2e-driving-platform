@@ -22,3 +22,5 @@
   `last` aliases, managed-directory safety, and recent-epoch retention.
 - Deterministic eight-sample CPU tiny-overfit CLI with automatic convergence, checkpoint reload,
   recent-epoch, and cross-server reproducibility acceptance gates.
+- One-command server bootstrap with safe environment reuse/creation, automatic hardware discovery,
+  live test output, and visible tiny-overfit progress.

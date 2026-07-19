@@ -25,8 +25,8 @@
 
 ## 快速开始
 
-仓库目前是私有仓库。第一次使用前，请先确认自己的 GitHub 账号已经获得仓库访问权限，
-并安装 [Git](https://git-scm.com/downloads)。普通电脑开发需要Python 3.9或更高版本；
+仓库为公开仓库，无需GitHub授权即可通过HTTPS克隆。第一次使用前请安装
+[Git](https://git-scm.com/downloads)。普通电脑开发需要Python 3.9或更高版本；
 课题组GPU服务器使用Conda 24.x管理固定的`e2e-platform`环境。
 
 ### 1. 克隆仓库
@@ -45,26 +45,15 @@ cd e2e-driving-platform
 
 #### A. 课题组GPU服务器：使用Conda（推荐）
 
-10×3090和8×4090服务器已经建好`e2e-platform`，不要重复创建或覆盖。先检查：
+在仓库根目录运行一个入口：
 
 ```bash
-conda --version
-conda env list
-conda run -n e2e-platform python --version
+bash tools/setup/bootstrap.sh
 ```
 
-两台基准机已验证Conda 24.x；环境内统一使用Python 3.10、PyTorch 2.5.1和CUDA 12.1。
-如果是在一台全新的独立Linux服务器上首次创建环境，才运行：
-
-```bash
-CONDA_SOLVER=classic conda env create \
-  --file configs/environment/platform-cu121.yaml
-conda run -n e2e-platform python -m pip install \
-  --requirement configs/environment/torch-cu121.txt
-conda run -n e2e-platform python -m pip install -e ".[dev]"
-```
-
-Conda负责隔离Python环境，PyTorch仍使用配置中固定的官方cu121 wheel。精确环境版本和原因见
+脚本会实时显示进度。发现已有`e2e-platform`时只读复用并检查，不安装、不覆盖；全新服务器
+缺少环境时会先询问，再创建Python 3.10、PyTorch 2.5.1和CUDA 12.1环境。它随后自动识别
+可见GPU并运行仓库测试。无人值守创建必须显式增加`--yes`。精确环境版本、手工等价命令和原因见
 [`docs/environment_baseline.md`](docs/environment_baseline.md)。
 
 #### B. 普通电脑：使用`.venv`
@@ -93,8 +82,8 @@ python -m pip install -e ".[dev]"
 ### 3. 验证仓库
 
 ```bash
-# Conda服务器环境
-conda run -n e2e-platform python -m pytest
+# Conda服务器环境（bootstrap已经自动执行）
+bash tools/setup/bootstrap.sh
 
 # 已激活.venv的普通电脑
 python -m pytest
@@ -110,7 +99,7 @@ checkpoint，也不会运行 DiffusionDrive 或占用 GPU。NAVSIM 数据检查�
 安装PyTorch的`e2e-platform`环境可以运行8样本tiny-overfit，验证loss下降、checkpoint和重载：
 
 ```bash
-PYTHONPATH=src CONDA_SOLVER=classic conda run -n e2e-platform \
+PYTHONPATH=src CONDA_SOLVER=classic conda run --no-capture-output -n e2e-platform \
   python tools/training/run_tiny_overfit.py \
   --checkpoint-dir /mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/manual_tiny_s7 \
   --output /mnt/datasets/liuxiaobo/e2e-platform/experiments/manual_tiny_s7/report.json \

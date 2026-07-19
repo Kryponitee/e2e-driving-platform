@@ -17,7 +17,7 @@ tiny overfit让模型反复学习8个固定合成样本，用来确认数据、P
 ```bash
 RUN_ID=manual_tiny_overfit_s7
 
-PYTHONPATH=src CONDA_SOLVER=classic conda run -n e2e-platform \
+PYTHONPATH=src CONDA_SOLVER=classic conda run --no-capture-output -n e2e-platform \
   python tools/training/run_tiny_overfit.py \
   --checkpoint-dir "/mnt/datasets/liuxiaobo/e2e-platform/checkpoints/regression-planner/${RUN_ID}" \
   --output "/mnt/datasets/liuxiaobo/e2e-platform/experiments/${RUN_ID}/tiny_overfit.json" \
@@ -25,6 +25,9 @@ PYTHONPATH=src CONDA_SOLVER=classic conda run -n e2e-platform \
   --seed 7 \
   --epochs 120
 ```
+
+`--no-capture-output`让Conda实时转发输出。脚本在第1轮、每10轮和最后一轮打印验证loss；可用
+`--progress-every 5`修改间隔。最终JSON仍写入`--output`指定路径并在完成时打印。
 
 脚本会自动创建输出父目录。checkpoint目录可以是空目录、尚不存在的目录，或者之前由本平台
 CheckpointManager创建的目录；它拒绝接管其他非空目录。
