@@ -32,3 +32,11 @@ def bootstrap_commit() -> str:
     bootstrap = importlib.util.module_from_spec(bootstrap_spec)
     bootstrap_spec.loader.exec_module(bootstrap)
     return bootstrap.PINNED_UPSTREAM_COMMIT
+
+
+def test_git_head_accepts_verified_archive_marker(tmp_path: Path) -> None:
+    (tmp_path / ".e2e-pinned-commit").write_text(
+        check.PINNED_UPSTREAM_COMMIT + "\n", encoding="utf-8"
+    )
+
+    assert check._git_head(tmp_path) == check.PINNED_UPSTREAM_COMMIT

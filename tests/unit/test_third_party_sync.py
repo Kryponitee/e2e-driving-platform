@@ -17,3 +17,6 @@ def test_diffusiondrive_sync_matches_manifest() -> None:
     assert manifest["checkout_path"].endswith("DiffusionDrive-official")
     assert 'SYNC_FETCH:-0' in script
     assert 'cat-file -e "${DIFFUSIONDRIVE_COMMIT}^{commit}"' in script
+    assert "DIFFUSIONDRIVE_ARCHIVE_SHA256=" in script
+    assert ".e2e-pinned-commit" in script
+    assert "GIT_CLONE_TIMEOUT:-60" in script

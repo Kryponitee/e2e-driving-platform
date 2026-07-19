@@ -140,15 +140,23 @@ def _prepare_upstream(
     else:
         _log(f"step 2/6: validating custom upstream checkout {upstream_root}")
 
-    if not (upstream_root / "navsim").is_dir() or not (upstream_root / ".git").is_dir():
+    if not (upstream_root / "navsim").is_dir():
         raise NavsimBootstrapError(
             f"upstream root is not a complete NAVSIM checkout: {upstream_root}"
         )
-    head = _run(
-        ["git", "-C", str(upstream_root), "rev-parse", "HEAD"],
-        environment=environment,
-        capture_output=True,
-    ).stdout.strip()
+    if (upstream_root / ".git").is_dir():
+        head = _run(
+            ["git", "-C", str(upstream_root), "rev-parse", "HEAD"],
+            environment=environment,
+            capture_output=True,
+        ).stdout.strip()
+    else:
+        marker = upstream_root / ".e2e-pinned-commit"
+        if not marker.is_file():
+            raise NavsimBootstrapError(
+                f"upstream root has no Git metadata or revision marker: {upstream_root}"
+            )
+        head = marker.read_text(encoding="utf-8").strip()
     if head != PINNED_UPSTREAM_COMMIT:
         raise NavsimBootstrapError(
             f"expected upstream commit {PINNED_UPSTREAM_COMMIT}, got {head}"

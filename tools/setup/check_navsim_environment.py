@@ -34,13 +34,18 @@ def parse_args() -> argparse.Namespace:
 
 
 def _git_head(path: Path) -> str:
-    completed = subprocess.run(
-        ["git", "-C", str(path), "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return completed.stdout.strip()
+    if (path / ".git").is_dir():
+        completed = subprocess.run(
+            ["git", "-C", str(path), "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return completed.stdout.strip()
+    marker = path / ".e2e-pinned-commit"
+    if marker.is_file():
+        return marker.read_text(encoding="utf-8").strip()
+    raise RuntimeError(f"upstream root has no Git metadata or revision marker: {path}")
 
 
 def main() -> int:
@@ -107,6 +112,9 @@ def main() -> int:
         "visible_gpus": torch.cuda.device_count(),
         "upstream_root": str(upstream_root),
         "upstream_commit": head,
+        "upstream_mode": (
+            "git" if (upstream_root / ".git").is_dir() else "verified-archive"
+        ),
         "navsim_module": str(navsim_path),
         "imports": sorted(modules),
         "symbols": [SceneFilter.__name__, SensorConfig.__name__, SceneLoader.__name__],

@@ -22,6 +22,8 @@ third_party/checkouts/DiffusionDrive-official
 
 该目录由manifest固定到commit `9b52ed0ec06b073d82d6f392ab084c7b301c8681`。同步脚本只操作
 这个平台自有checkout，不扫描或修改`~/lxb/workspace/DiffusionDrive`等个人论文目录。
+同步时先尝试限时Git克隆；课题组网络无法访问Git smart-HTTP时，自动切换到具有固定
+SHA-256的GitHub官方归档。两种模式都由环境检查器核对commit和NAVSIM模块来源。
 
 ## 一键创建或检查
 
