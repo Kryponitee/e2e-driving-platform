@@ -61,3 +61,15 @@ def test_nuplan_download_is_versioned_and_hash_pinned() -> None:
     assert "nuplan-devkit-v1.2" in requirements
     assert "#sha256=" in requirements
     assert "git+https://github.com/motional/nuplan-devkit" not in requirements
+
+
+def test_setuptools_retains_pkg_resources_for_lightning() -> None:
+    conda_spec = (
+        REPOSITORY_ROOT / "configs/environment/navsim-cu121.yaml"
+    ).read_text(encoding="utf-8")
+    runtime = (
+        REPOSITORY_ROOT / "configs/environment/navsim-runtime.txt"
+    ).read_text(encoding="utf-8")
+
+    assert "setuptools=80.9.0" in conda_spec
+    assert "setuptools==80.9.0" in runtime
