@@ -109,6 +109,24 @@ PYTHONPATH=src CONDA_SOLVER=classic conda run --no-capture-output -n e2e-platfor
 完整说明见[`docs/runbooks/tiny_overfit.md`](docs/runbooks/tiny_overfit.md)。该命令不读取NAVSIM，
 生成的合成权重也不能用于论文、评测或实车。
 
+### 5. 用一个真实NAVSIM场景进入研究流程
+
+第四步通过后，不直接扩大训练。先在CPU上读取一个真实NAVSIM mini场景，验收
+`DrivingBatch → Encoder → Planner → TrajectorySet → PNG/JSON`：
+
+```bash
+conda run --no-capture-output -n diffusiondrive \
+  python tools/navsim/run_research_quickstart.py \
+  --upstream-root /path/to/DiffusionDrive-official \
+  --data-root /path/to/navsim_mini \
+  --map-root /path/to/nuplan-maps-v1.0 \
+  --output-dir /path/to/experiments/newcomer_navsim_s1
+```
+
+该入口不占GPU、不读取学习权重；其中参考Encoder和ConstantVelocity Planner只验证接口，
+不是论文baseline。完整路径、产物和验收方法见
+[`docs/runbooks/newcomer_research_quickstart.md`](docs/runbooks/newcomer_research_quickstart.md)。
+
 ## 目录导航
 
 ```text

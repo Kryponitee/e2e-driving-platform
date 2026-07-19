@@ -14,6 +14,7 @@ tools/setup/check_storage.py
 tools/training/run_tiny_overfit.py
 tools/navsim/check_data.py
 tools/navsim/inspect_driving_batch.py
+tools/navsim/run_research_quickstart.py
 tools/navsim/run_reference_encoders.py
 tools/navsim/run_constant_velocity.py
 tools/navsim/visualize_scene.py
@@ -26,6 +27,7 @@ tools/navsim/summarize_pdm_runs.py
 
 - [DiffusionDrive 最小推理与评测](../docs/runbooks/navsim_diffusiondrive_smoke.md)
 - [NAVSIM 场景与轨迹可视化](../docs/runbooks/navsim_scene_visualization.md)
+- [研究新手真实单场景验收](../docs/runbooks/newcomer_research_quickstart.md)
 - [RegressionPlanner tiny-overfit](../docs/runbooks/tiny_overfit.md)
 
 `setup/bootstrap.sh`是Linux服务器新手入口：已有Conda环境只读复用，缺少时询问后创建，
@@ -33,6 +35,10 @@ tools/navsim/summarize_pdm_runs.py
 
 `navsim/run_reference_encoders.py`在一个真实NAVSIM场景上通过同一个`run_encoder`入口
 切换两种参考Encoder，并把无GT输入与特征形状摘要写到外部实验目录。
+
+`navsim/run_research_quickstart.py`在CPU上把一个真实NAVSIM场景串联到参考Encoder、
+ConstantVelocity Planner和可视化，生成同token的PNG、NPY与JSON；它不使用学习权重，
+不是论文baseline。
 
 `setup/check_storage.py`根据机器本地配置检查数据可读性、平台产物写权限和剩余磁盘空间。`--create`只创建平台受管目录，不修改数据集，也不删除任何权重。详见[`docs/storage_layout.md`](../docs/storage_layout.md)。
 

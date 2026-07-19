@@ -1,0 +1,94 @@
+experiment: m1_newcomer_research_quickstart_20260720
+status: completed
+owner: liuxiaobo
+platform_commit: 36b10b0
+
+purpose: >-
+  Verify that a research newcomer can move from the synthetic tiny-overfit gate to one
+  inspectable real NAVSIM scene without using a GPU or a learned checkpoint.
+
+protocol:
+  benchmark: NAVSIM
+  split: navmini
+  token: 7e4cf06f72045994
+  expected_logs: 64
+  expected_sensor_scenarios: 64
+  camera_history_indices: [3]
+  planner: constant_velocity_reference
+  encoders:
+    - ego_history_reference
+    - camera_statistics_reference
+
+upstreams:
+  diffusiondrive:
+    purpose: pinned_NAVSIM_v1_loader_only
+    commit: 9b52ed0ec06b073d82d6f392ab084c7b301c8681
+    modified: false
+
+runtime:
+  machine: server_3090
+  conda_environment: diffusiondrive
+  device: cpu
+  cuda_visible_devices: empty
+  gpu_used: false
+  learned_checkpoint_used: false
+
+data:
+  dataset: /mnt/datasets/navsim_mini
+  maps: /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+  upstream_checkout: /home/user/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official
+
+command: >-
+  CUDA_VISIBLE_DEVICES="" conda run --no-capture-output -n diffusiondrive
+  python tools/navsim/run_research_quickstart.py
+  --upstream-root /home/user/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official
+  --data-root /mnt/datasets/navsim_mini
+  --map-root /mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+  --output-dir /mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e007_research_quickstart_36b10b0
+
+acceptance:
+  repository_tests: 74_passed
+  status: passed
+  real_navsim_scene: true
+  contract_versions:
+    driving_batch: "1.0"
+    encoder_input: "1.0"
+    scene_representation: "1.0"
+    trajectory_set: "1.0"
+  valid_images: 8
+  image_shape: [1080, 1920, 3]
+  ego_history_shape: [1, 4, 7]
+  target_trajectory_shape: [1, 10, 3]
+  prediction_poses: 10
+  visual_review: passed
+  interpretation: >-
+    The reference ConstantVelocity trajectory visibly diverges from the turning ground truth,
+    demonstrating an inspectable failure case rather than a learned research baseline.
+
+outputs:
+  root: server_3090:/mnt/datasets/liuxiaobo/e2e-platform/experiments/e2e007_research_quickstart_36b10b0
+  summary:
+    file: summary.json
+    sha256: f50d07fed759ec40befb442f9a1da392163742cb5becda1ebe4ee28f364224dd
+  data_report:
+    file: data_report.json
+    sha256: b4da9e6985c457cf2c95d3ea813795c02b7a90372d3532a96438a64dda1acc07
+  driving_batch:
+    file: driving_batch.json
+    sha256: 9788dcbd5f2b8ad0d821f77cf65c6b84ae2817401d775d1614281062c38100ea
+  encoder_report:
+    file: encoder_report.json
+    sha256: 6c55feae11dcfb42ea598e6db88331b0c4535515008d82d728e79793cb5f0a4e
+  visualization:
+    file: 7e4cf06f72045994.png
+    sha256: 75cc7d946c53637755cb3c18cef0cee47e1bb096e690507e18b12d6321a1c1ae
+  visualization_data:
+    file: 7e4cf06f72045994.json
+    sha256: 60843848d898a9a4625c7531b81426224b8c90c176db2f87df8fbc12296f3192
+  prediction:
+    file: 7e4cf06f72045994.prediction.npy
+    sha256: a0621c6b652f1f15c71aed82d73f121200e5774fd15beae0279f741cdd8924d3
+
+conclusion: >-
+  E2E-007 passed: one CPU command now produces a coherent real-scene data, encoder,
+  planner, trajectory, and visualization artifact set for research onboarding.

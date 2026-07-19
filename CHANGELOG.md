@@ -24,3 +24,5 @@
   recent-epoch, and cross-server reproducibility acceptance gates.
 - One-command server bootstrap with safe environment reuse/creation, automatic hardware discovery,
   live test output, and visible tiny-overfit progress.
+- CPU-only newcomer research quickstart covering one real NAVSIM scene, reference encoder
+  switching, a contract-validated reference planner, and inspectable PNG/NPY/JSON artifacts.

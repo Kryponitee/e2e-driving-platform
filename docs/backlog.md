@@ -14,6 +14,7 @@
 | E2E-004 | DONE | 固定NAVSIM与DiffusionDrive上游commit | `third_party`清单记录仓库、commit、许可证 |
 | E2E-005 | DONE | 冻结坐标和轨迹约定 | `docs/data_contract.md`中待办全部确认 |
 | E2E-006 | DONE | 新手一键环境与验收入口 | 自动复用/创建环境、识别硬件、实时输出并在双服务器通过 |
+| E2E-007 | DONE | 研究新手真实单场景入口 | CPU只读串联NAVSIM、Encoder、Planner与PNG/JSON，并在真实数据通过 |
 
 ## P1：NAVSIM最小链路
 
