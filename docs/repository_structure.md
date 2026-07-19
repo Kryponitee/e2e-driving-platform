@@ -36,6 +36,8 @@
 | `docs/runbooks/tiny_overfit.md` | 新手可执行的CPU训练、checkpoint和重载验收 |
 | `docs/runbooks/newcomer_research_quickstart.md` | 第四步后真实NAVSIM单场景研究入口与产物说明 |
 | `tools/setup/bootstrap.sh` | Linux服务器一键环境复用/创建、硬件检查与测试入口 |
+| `docs/navsim_environment.md` | 独立`e2e-navsim`环境的边界、安装、检查和真实场景入口 |
+| `tools/setup/bootstrap_navsim.sh` | NAVSIM环境与固定上游checkout的一键创建/复用/检查入口 |
 | `docs/storage_layout.md` | 定义双服务器数据、实验产物、checkpoint、权限、备份和命名规范 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |

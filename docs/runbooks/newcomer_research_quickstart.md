@@ -11,19 +11,27 @@ NAVSIM → DrivingBatch → 参考 Encoder → PlannerInput
 本入口不运行 DiffusionDrive、不读取学习权重、不占 GPU，也不产生论文 baseline。参考 Encoder 和
 ConstantVelocity Planner 只用于解释并验证可替换接口。
 
-## 1. 准备路径
+## 1. 准备独立环境与路径
+
+先在平台仓库根目录创建或检查公共环境：
+
+```bash
+bash tools/setup/bootstrap_navsim.sh
+```
+
+该命令使用`e2e-navsim`，不依赖个人`diffusiondrive`环境。环境组成与检查报告见
+[`docs/navsim_environment.md`](../navsim_environment.md)。
 
 以下路径是 10×3090 课题组服务器的示例。新成员使用其他机器时应替换为该机器的真实路径：
 
 ```bash
-export DIFFUSIONDRIVE_ROOT=/home/user/lxb/workspace/e2e-driving-platform/third_party/checkouts/DiffusionDrive-official
 export NAVSIM_DATA_ROOT=/mnt/datasets/navsim_mini
 export NUPLAN_MAP_ROOT=/mnt/datasets/nuplan_maps/nuplan-maps-v1.0
-export E2E_RESEARCH_QUICKSTART_OUTPUT=/mnt/datasets/liuxiaobo/e2e-platform/experiments/newcomer_navsim_s1
+export E2E_RESEARCH_QUICKSTART_OUTPUT=/mnt/datasets/liuxiaobo/e2e-platform/experiments/newcomer_navsim_s2
 ```
 
-`DIFFUSIONDRIVE_ROOT` 这里只提供固定版本的 NAVSIM v1 数据加载代码，不会运行或修改
-DiffusionDrive。不要把它指向成员用于其他论文的独立工作目录。
+工具默认从平台自己的`third_party/checkouts/DiffusionDrive-official`读取固定版本的NAVSIM v1
+加载代码，不会运行DiffusionDrive，也不会访问成员用于其他论文的独立工作目录。
 
 每次运行应使用新的输出目录名。工具拒绝覆盖非空目录，防止误删或混合实验产物。
 
@@ -32,19 +40,18 @@ DiffusionDrive。不要把它指向成员用于其他论文的独立工作目录
 在平台仓库根目录执行：
 
 ```bash
-conda run --no-capture-output -n diffusiondrive \
+conda run --no-capture-output -n e2e-navsim \
   python tools/navsim/run_research_quickstart.py
 ```
 
 也可以不设置环境变量，改用显式参数：
 
 ```bash
-conda run --no-capture-output -n diffusiondrive \
+conda run --no-capture-output -n e2e-navsim \
   python tools/navsim/run_research_quickstart.py \
-  --upstream-root /path/to/DiffusionDrive-official \
-  --data-root /path/to/navsim_mini \
-  --map-root /path/to/nuplan-maps-v1.0 \
-  --output-dir /path/to/experiments/newcomer_navsim_s1
+  --data-root "$NAVSIM_DATA_ROOT" \
+  --map-root "$NUPLAN_MAP_ROOT" \
+  --output-dir "$E2E_RESEARCH_QUICKSTART_OUTPUT"
 ```
 
 ## 3. 产物

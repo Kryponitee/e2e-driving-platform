@@ -12,6 +12,7 @@
 | 复现DiffusionDrive评测 | 按 `docs/runbooks/navsim_diffusiondrive_smoke.md` 设置环境变量 |
 | 查看场景、GT和预测轨迹 | 按 `docs/runbooks/navsim_scene_visualization.md` 生成 PNG 和 JSON |
 | 验证平台训练链 | 在服务器CPU运行 `tools/training/run_tiny_overfit.py` |
+| 建立独立NAVSIM环境 | 运行 `tools/setup/bootstrap_navsim.sh` |
 | 从真实场景开始研究 | 运行 `tools/navsim/run_research_quickstart.py` 生成一套单场景产物 |
 | 增加新模型 | 先遵守 `DrivingBatch`，再实现 Encoder/Planner 接口 |
 
@@ -113,7 +114,14 @@ NAVSIM或GPU，可以确认Planner、loss、optimizer和checkpoint正常工作�
 
 ## 6. 用一个真实场景进入研究流程
 
-tiny-overfit通过后，按`docs/runbooks/newcomer_research_quickstart.md`运行一个CPU单场景验收。
+tiny-overfit通过后，先创建或检查公共NAVSIM环境：
+
+```bash
+bash tools/setup/bootstrap_navsim.sh
+```
+
+该入口使用独立的`e2e-navsim`，不会链接个人论文目录，详见`docs/navsim_environment.md`。
+随后按`docs/runbooks/newcomer_research_quickstart.md`运行一个CPU单场景验收。
 它把真实NAVSIM图像、历史与GT转换为`DrivingBatch`，切换两个参考Encoder，通过统一Planner
 接口生成ConstantVelocity轨迹，并保存PNG、NPY和JSON。该步骤不占GPU、不使用学习权重，
 用于理解数据和接口，不是论文baseline。

@@ -83,8 +83,14 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--upstream-root",
-        default=os.environ.get("DIFFUSIONDRIVE_ROOT"),
-        help="Pinned DiffusionDrive checkout that provides the NAVSIM v1 loader",
+        default=os.environ.get(
+            "NAVSIM_UPSTREAM_ROOT",
+            os.environ.get(
+                "DIFFUSIONDRIVE_ROOT",
+                str(REPOSITORY_ROOT / "third_party/checkouts/DiffusionDrive-official"),
+            ),
+        ),
+        help="Repository-owned pinned checkout that provides the NAVSIM v1 loader",
     )
     parser.add_argument(
         "--data-root",
@@ -105,12 +111,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--expected-logs", type=int, default=64)
     parser.add_argument("--expected-sensor-scenarios", type=int, default=64)
     args = parser.parse_args()
-    args.upstream_root = _required_path(
-        parser,
-        args.upstream_root,
-        argument="--upstream-root",
-        environment_variable="DIFFUSIONDRIVE_ROOT",
-    )
+    args.upstream_root = str(args.upstream_root)
     args.data_root = _required_path(
         parser,
         args.data_root,

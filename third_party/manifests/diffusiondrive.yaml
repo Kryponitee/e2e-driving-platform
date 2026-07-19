@@ -10,6 +10,7 @@ local_modifications: none
 
 notes:
   - Synchronize this checkout with tools/setup/sync_diffusiondrive.sh.
+  - If Git smart-HTTP times out, the sync tool uses a SHA-256 pinned GitHub archive and records the commit marker.
   - The checkout directory is ignored by the platform Git repository.
   - The synchronization script never searches for or modifies other DiffusionDrive directories.
   - The upstream defaults contain author-machine paths for the backbone and trajectory anchors.
