@@ -13,6 +13,7 @@
 | E2E-003 | DONE | 确定数据与checkpoint存储位置 | 双服务器路径、权限、备份、命名与检查工具均已验收 |
 | E2E-004 | DONE | 固定NAVSIM与DiffusionDrive上游commit | `third_party`清单记录仓库、commit、许可证 |
 | E2E-005 | DONE | 冻结坐标和轨迹约定 | `docs/data_contract.md`中待办全部确认 |
+| E2E-006 | DOING | 新手一键环境与验收入口 | 自动复用/创建环境、识别硬件、实时输出并在双服务器通过 |
 
 ## P1：NAVSIM最小链路
 

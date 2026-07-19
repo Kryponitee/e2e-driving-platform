@@ -6,6 +6,8 @@
 
 ```text
 tools/setup/sync_diffusiondrive.sh
+tools/setup/bootstrap.sh
+tools/setup/bootstrap.py
 tools/setup/check_torch_environment.py
 tools/setup/check_torch_distributed.py
 tools/setup/check_storage.py
@@ -26,10 +28,13 @@ tools/navsim/summarize_pdm_runs.py
 - [NAVSIM 场景与轨迹可视化](../docs/runbooks/navsim_scene_visualization.md)
 - [RegressionPlanner tiny-overfit](../docs/runbooks/tiny_overfit.md)
 
+`setup/bootstrap.sh`是Linux服务器新手入口：已有Conda环境只读复用，缺少时询问后创建，
+自动检查PyTorch/CUDA/GPU并以实时输出运行测试。`bootstrap.py`是其跨平台Python实现。
+
 `navsim/run_reference_encoders.py`在一个真实NAVSIM场景上通过同一个`run_encoder`入口
 切换两种参考Encoder，并把无GT输入与特征形状摘要写到外部实验目录。
 
 `setup/check_storage.py`根据机器本地配置检查数据可读性、平台产物写权限和剩余磁盘空间。`--create`只创建平台受管目录，不修改数据集，也不删除任何权重。详见[`docs/storage_layout.md`](../docs/storage_layout.md)。
 
 `training/run_tiny_overfit.py`在CPU上用8个固定合成样本验收训练、loss、checkpoint和重载，
-不读取NAVSIM，也不代表真实模型效果。
+不读取NAVSIM，也不代表真实模型效果；默认每10轮实时打印一次验证loss。

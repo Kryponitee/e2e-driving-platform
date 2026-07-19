@@ -6,7 +6,7 @@ import math
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 
@@ -170,6 +170,7 @@ def run_tiny_overfit(
     learning_rate: float = 0.02,
     loss_ratio_threshold: float = 0.05,
     device: str = "cpu",
+    progress_callback: Callable[[int, int, float], None] | None = None,
 ) -> TinyOverfitResult:
     """Train a tiny fixed task, reload ``last.pt``, and evaluate acceptance gates."""
 
@@ -190,6 +191,10 @@ def run_tiny_overfit(
     optimizer = torch.optim.Adam(planner.parameters(), lr=learning_rate)
     manager = CheckpointManager(checkpoint_directory, keep_recent=3, mode="min")
 
+    def report_epoch(_train_log: Any, validation_log: Any) -> None:
+        if progress_callback is not None:
+            progress_callback(validation_log.epoch, epochs, validation_log.total_loss)
+
     _, initial_log = run_validation_epoch(planner, [batch], epoch=1)
     history = fit_trajectory_planner(
         planner,
@@ -198,6 +203,7 @@ def run_tiny_overfit(
         [batch],
         epochs=epochs,
         checkpoint_manager=manager,
+        epoch_callback=report_epoch,
     )
     validation_logs = [log for log in history.epoch_logs if log.split == "validation"]
     final_loss = validation_logs[-1].total_loss

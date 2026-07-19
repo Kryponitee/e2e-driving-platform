@@ -72,6 +72,7 @@ class TrainingHistory:
 
 LossFunction = Callable[[Any, Any, Any], TrajectoryLossResult]
 BatchSource = Iterable[TrajectoryTrainingBatch] | Callable[[], Iterable[TrajectoryTrainingBatch]]
+EpochCallback = Callable[[EpochLog, EpochLog], None]
 
 
 def _require_torch() -> None:
@@ -262,6 +263,7 @@ def fit_trajectory_planner(
     global_step: int = 0,
     checkpoint_manager: Any | None = None,
     loss_function: LossFunction = trajectory_regression_loss,
+    epoch_callback: EpochCallback | None = None,
 ) -> TrainingHistory:
     """Run train then validation for each epoch and return all scalar logs.
 
@@ -310,6 +312,8 @@ def fit_trajectory_planner(
                     "validation_total_loss": validation_epoch.total_loss,
                 },
             )
+        if epoch_callback is not None:
+            epoch_callback(train_epoch, validation_epoch)
 
     return TrainingHistory(
         step_logs=tuple(all_step_logs),

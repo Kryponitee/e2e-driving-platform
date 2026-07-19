@@ -19,7 +19,13 @@ def test_tiny_overfit_batch_is_deterministic_and_keeps_labels_separate() -> None
 
 
 def test_tiny_overfit_reduces_loss_and_reloads_exact_prediction(tmp_path) -> None:
-    result = run_tiny_overfit(tmp_path / "checkpoints", epochs=120, seed=7)
+    progress = []
+    result = run_tiny_overfit(
+        tmp_path / "checkpoints",
+        epochs=120,
+        seed=7,
+        progress_callback=lambda epoch, total, loss: progress.append((epoch, total, loss)),
+    )
 
     assert result.status == "passed"
     assert result.loss_ratio <= 0.05
@@ -33,6 +39,10 @@ def test_tiny_overfit_reduces_loss_and_reloads_exact_prediction(tmp_path) -> Non
     )
     assert (tmp_path / "checkpoints" / "best.pt").is_file()
     assert (tmp_path / "checkpoints" / "last.pt").is_file()
+    assert len(progress) == 120
+    assert progress[0][0:2] == (1, 120)
+    assert progress[-1][0:2] == (120, 120)
+    assert progress[-1][2] == result.final_validation_loss
 
 
 def test_tiny_overfit_repeats_identically_for_one_seed(tmp_path) -> None:

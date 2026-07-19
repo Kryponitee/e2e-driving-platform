@@ -158,6 +158,25 @@ def test_fit_calls_batch_factories_for_every_epoch() -> None:
     assert calls == {"train": 3, "validation": 3}
 
 
+def test_fit_reports_completed_epochs_to_callback() -> None:
+    planner = RegressionPlanner(scene_feature_dim=4, hidden_dim=8)
+    optimizer = torch.optim.Adam(planner.parameters(), lr=1e-3)
+    callbacks = []
+
+    fit_trajectory_planner(
+        planner,
+        optimizer,
+        [_training_batch()],
+        [_training_batch()],
+        epochs=2,
+        epoch_callback=lambda train, validation: callbacks.append((train, validation)),
+    )
+
+    assert [validation.epoch for _, validation in callbacks] == [1, 2]
+    assert all(train.split == "train" for train, _ in callbacks)
+    assert all(validation.split == "validation" for _, validation in callbacks)
+
+
 def test_fit_rejects_empty_training_split() -> None:
     planner = RegressionPlanner(scene_feature_dim=4, hidden_dim=8)
     optimizer = torch.optim.SGD(planner.parameters(), lr=0.01)

@@ -34,6 +34,7 @@
 | `docs/training_loop.md` | 定义Planner训练、验证、日志和数据迭代边界 |
 | `docs/checkpointing.md` | 定义Planner权重保存、恢复、best/last和安全轮换 |
 | `docs/runbooks/tiny_overfit.md` | 新手可执行的CPU训练、checkpoint和重载验收 |
+| `tools/setup/bootstrap.sh` | Linux服务器一键环境复用/创建、硬件检查与测试入口 |
 | `docs/storage_layout.md` | 定义双服务器数据、实验产物、checkpoint、权限、备份和命名规范 |
 | `docs/git_quickstart.md` | 面向Git新手解释日常操作 |
 | `CHANGELOG.md` | 记录对使用者有影响的版本变化 |
