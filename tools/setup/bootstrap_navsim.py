@@ -113,6 +113,11 @@ def parse_args() -> argparse.Namespace:
         help="validate imports but skip the repository test suite",
     )
     parser.add_argument(
+        "--repair",
+        action="store_true",
+        help="resume dependency installation in an existing e2e-navsim environment",
+    )
+    parser.add_argument(
         "--require-gpu",
         action="store_true",
         help="also require at least one visible CUDA GPU",
@@ -179,10 +184,15 @@ def main() -> int:
             capture_output=True,
         )
         names = environment_names(json.loads(listed.stdout))
-        if args.environment in names:
+        environment_created = args.environment not in names
+        if not environment_created:
             _log(
                 f"step 3/6: reusing existing environment {args.environment!r}; "
-                "no packages will be changed"
+                + (
+                    "repair was explicitly requested"
+                    if args.repair
+                    else "no packages will be changed"
+                )
             )
         else:
             _log(f"step 3/6: environment {args.environment!r} is missing")
@@ -199,6 +209,7 @@ def main() -> int:
                 ],
                 environment=base_environment,
             )
+        if environment_created or args.repair:
             _log("step 4/6: installing the shared PyTorch/CUDA baseline")
             _run(
                 _conda_run(
@@ -227,6 +238,9 @@ def main() -> int:
                 ),
                 environment=base_environment,
             )
+        else:
+            _log("step 4/6: shared PyTorch/CUDA installation skipped")
+            _log("step 5/6: NAVSIM dependency installation skipped")
 
         _log("step 6/6: checking pinned imports and repository compatibility")
         check_command = _conda_run(

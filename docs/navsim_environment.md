@@ -49,6 +49,15 @@ bash tools/setup/bootstrap_navsim.sh --yes
 如果环境已经存在，脚本不会执行`pip install`，只做检查。这样可以避免一次检查意外改变共享环境。
 需要GPU也必须可见时增加`--require-gpu`；默认检查CUDA wheel版本，但允许CPU-only的数据读取机器通过。
 
+如果首次安装被断网或手动中止，环境目录可能已经创建但依赖不完整。此时明确运行：
+
+```bash
+bash tools/setup/bootstrap_navsim.sh --repair
+```
+
+`--repair`只续装`e2e-navsim`的固定依赖，不删除环境，也不修改`e2e-platform`、`diffusiondrive`
+或个人论文目录。普通复查不要添加该参数。
+
 成功结尾为：
 
 ```text

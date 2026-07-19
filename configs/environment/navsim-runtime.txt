@@ -5,7 +5,7 @@
 # by Conda because the upstream 65.5.1 build is no longer available from every
 # supported defaults channel snapshot.
 
-nuplan-devkit @ git+https://github.com/motional/nuplan-devkit/@nuplan-devkit-v1.2
+nuplan-devkit @ https://codeload.github.com/motional/nuplan-devkit/tar.gz/refs/tags/nuplan-devkit-v1.2#sha256=c1d42c3fb25fc51e1693827e44f55e30008ec87ad703a027e56810917e0eb074
 scikit-learn==1.2.2
 positional-encodings==6.0.1
 

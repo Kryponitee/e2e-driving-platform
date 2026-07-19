@@ -51,3 +51,13 @@ def test_navsim_runtime_does_not_override_platform_torch() -> None:
     assert not any(line.startswith("torch==") for line in package_lines)
     assert not any(line.startswith("torchvision==") for line in package_lines)
     assert not any(line.startswith("diffusers") for line in package_lines)
+
+
+def test_nuplan_download_is_versioned_and_hash_pinned() -> None:
+    requirements = (
+        REPOSITORY_ROOT / "configs/environment/navsim-runtime.txt"
+    ).read_text(encoding="utf-8")
+
+    assert "nuplan-devkit-v1.2" in requirements
+    assert "#sha256=" in requirements
+    assert "git+https://github.com/motional/nuplan-devkit" not in requirements
