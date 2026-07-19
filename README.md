@@ -115,16 +115,20 @@ PYTHONPATH=src CONDA_SOLVER=classic conda run --no-capture-output -n e2e-platfor
 `DrivingBatch → Encoder → Planner → TrajectorySet → PNG/JSON`：
 
 ```bash
-conda run --no-capture-output -n diffusiondrive \
-  python tools/navsim/run_research_quickstart.py \
-  --upstream-root /path/to/DiffusionDrive-official \
-  --data-root /path/to/navsim_mini \
-  --map-root /path/to/nuplan-maps-v1.0 \
-  --output-dir /path/to/experiments/newcomer_navsim_s1
+bash tools/setup/bootstrap_navsim.sh
+
+export NAVSIM_DATA_ROOT=/mnt/datasets/navsim_mini
+export NUPLAN_MAP_ROOT=/mnt/datasets/nuplan_maps/nuplan-maps-v1.0
+export E2E_RESEARCH_QUICKSTART_OUTPUT=/mnt/datasets/liuxiaobo/e2e-platform/experiments/newcomer_navsim_s2
+
+conda run --no-capture-output -n e2e-navsim \
+  python tools/navsim/run_research_quickstart.py
 ```
 
+`bootstrap_navsim.sh`会创建或只读复用独立的`e2e-navsim`环境，不依赖个人的
+`diffusiondrive`环境。数据路径示例对应课题组10×3090服务器；其他机器必须改成真实路径。
 该入口不占GPU、不读取学习权重；其中参考Encoder和ConstantVelocity Planner只验证接口，
-不是论文baseline。完整路径、产物和验收方法见
+不是论文baseline。环境边界见[`docs/navsim_environment.md`](docs/navsim_environment.md)，完整产物和验收方法见
 [`docs/runbooks/newcomer_research_quickstart.md`](docs/runbooks/newcomer_research_quickstart.md)。
 
 ## 目录导航

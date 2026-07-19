@@ -19,3 +19,6 @@ dataset/ environment/ experiment/ machines/ local/
 存储路径模板见`local/storage.example.yaml`；复制为`local/storage.yaml`后填写机器真实路径。完整外部存储规范见`docs/storage_layout.md`。
 
 公共配置不得包含密码、token或SSH私钥。
+
+`environment/platform-cu121.yaml`定义平台核心环境；`environment/navsim-cu121.yaml`和
+`environment/navsim-runtime.txt`定义独立的NAVSIM公共环境。论文复现环境不写入这些公共配置。

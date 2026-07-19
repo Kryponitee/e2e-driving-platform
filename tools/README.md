@@ -8,6 +8,9 @@
 tools/setup/sync_diffusiondrive.sh
 tools/setup/bootstrap.sh
 tools/setup/bootstrap.py
+tools/setup/bootstrap_navsim.sh
+tools/setup/bootstrap_navsim.py
+tools/setup/check_navsim_environment.py
 tools/setup/check_torch_environment.py
 tools/setup/check_torch_distributed.py
 tools/setup/check_storage.py
@@ -28,10 +31,14 @@ tools/navsim/summarize_pdm_runs.py
 - [DiffusionDrive 最小推理与评测](../docs/runbooks/navsim_diffusiondrive_smoke.md)
 - [NAVSIM 场景与轨迹可视化](../docs/runbooks/navsim_scene_visualization.md)
 - [研究新手真实单场景验收](../docs/runbooks/newcomer_research_quickstart.md)
+- [独立NAVSIM环境](../docs/navsim_environment.md)
 - [RegressionPlanner tiny-overfit](../docs/runbooks/tiny_overfit.md)
 
 `setup/bootstrap.sh`是Linux服务器新手入口：已有Conda环境只读复用，缺少时询问后创建，
 自动检查PyTorch/CUDA/GPU并以实时输出运行测试。`bootstrap.py`是其跨平台Python实现。
+
+`setup/bootstrap_navsim.sh`创建或只读复用独立的`e2e-navsim`，同步平台自有的固定NAVSIM
+checkout，并检查依赖来源；它不安装DiffusionDrive模型依赖，也不访问个人论文目录。
 
 `navsim/run_reference_encoders.py`在一个真实NAVSIM场景上通过同一个`run_encoder`入口
 切换两种参考Encoder，并把无GT输入与特征形状摘要写到外部实验目录。
