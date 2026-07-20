@@ -11,31 +11,41 @@
 - [x] 建立测试、Issue、PR和CI模板。
 - [x] 确认Python、PyTorch和CUDA版本。
 - [x] 建立数据与checkpoint外部存储规范。
+- [x] 建立平台核心环境与独立NAVSIM公共环境的一键创建、复用和检查入口。
 
-验收：新环境可以安装项目并运行 `pytest`。
+验收：新环境可以安装项目并运行 `pytest`；公共NAVSIM环境能够核对固定上游版本并读取真实场景。
 
 ## M1：NAVSIM基线
 
 - [x] 固定NAVSIM上游版本和许可证信息。
 - [x] 完成数据完整性检查。
 - [x] 实现NAVSIM到`DrivingBatch`的适配。
-- [x] 跑通官方基线训练或推理。
+- [x] 跑通官方基线推理与PDM评测。
 - [x] 复现官方评测流程并记录差异。
 - [x] 建立场景和轨迹可视化。
+- [x] 固定随机种子并验证10场景重复评测一致性。
+- [x] 建立真实NAVSIM单场景研究入口，串联`DrivingBatch → Encoder → Planner → TrajectorySet → PNG/JSON`。
 
-验收：一个稳定命令能够完成小规模NAVSIM推理和评测。
+验收：一个稳定命令能够完成小规模NAVSIM推理和评测；真实单场景入口能够在CPU上生成统一契约和可检查产物。
 
 ## M2：规划器基准平台
 
 - [x] 冻结第一版`TrajectorySet`契约。
 - [x] 建立无GT泄漏的`BaseEncoder`统一输入、输出与验证门禁。
 - [x] 建立无GT泄漏的`BasePlanner`统一调用与验证门禁。
-- [ ] 实现回归式Planner。
-- [ ] 实现Anchor Planner。
-- [ ] 接入Diffusion Planner。
-- [ ] 统一指标、延迟和失败报告。
+- [x] 实现最小可训练Regression Planner。
+- [x] 实现位置、周期航向与mask轨迹损失。
+- [x] 建立训练与验证循环，以及step、epoch、loss和学习率日志。
+- [x] 建立`best`、`last`与最近epoch的checkpoint保存、加载和安全轮换。
+- [x] 完成固定合成样本CPU tiny-overfit和跨服务器可重复性验收。
+- [ ] 完成Regression Planner真实NAVSIM单卡训练、验证和预测产物输出。
+- [ ] 建立统一ADE/FDE、航向误差、延迟、失败报告与轨迹可视化。
+- [ ] 完成Regression Planner双卡DDP冒烟与checkpoint验收。
+- [ ] 实现Anchor Planner，并复用相同训练、推理和评测入口。
+- [ ] 接入Diffusion Planner，不修改数据适配和通用评测模块即可切换。
+- [ ] 支持通过公共实验配置切换至少三种Planner。
 
-验收：只改配置即可切换至少三种Planner。
+验收：Regression、Anchor和Diffusion三类Planner遵守相同输入输出契约，并可通过配置切换、训练和统一评测。
 
 ## M3：闭环链路
 
